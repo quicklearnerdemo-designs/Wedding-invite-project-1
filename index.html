@@ -1,0 +1,5048 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6B1426" />
+  <title>Kabir &amp; Meera — Wedding Invitation</title>
+  <meta name="description" content="With the blessings of their families, Kabir and Meera request the pleasure of your company at their wedding. Saturday, 20 February 2027 · Sunset Lakeside Mandap, Jaipur." />
+
+
+  <!-- Only allowed external resource: Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+
+  <style>
+    :root {
+      --maroon: #6B1426;
+      --maroon-deep: #4E0D1B;
+      --maroon-soft: #852236;
+      --gold: #C9A24B;
+      --gold-light: #E7CE8A;
+      --gold-dark: #9B772A;
+      --blush: #F4D6D6;
+      --blush-soft: #FAF0EF;
+      --ivory: #FBF6EA;
+      --ivory-warm: #F5ECD8;
+      --ink: #3B1B22;
+      --ink-muted: #6C4B52;
+      --champagne: #EFE2C6;
+      --shadow-soft: 0 10px 28px rgba(59, 27, 34, 0.12);
+      --shadow-card: 0 8px 24px rgba(59, 27, 34, 0.10);
+      --font-script: 'Great Vibes', cursive;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-dev: 'Tiro Devanagari Hindi', Georgia, serif;
+      --font-sans: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      background-color: #2B0911;
+    }
+
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      background-color: var(--ivory);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+
+    /* Subtle tactile paper grain overlay (pure CSS/SVG data URI, no external images) */
+    .paper-surface {
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(rgba(201, 162, 75, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(107, 20, 38, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 252, 245, 0.7) 0%, rgba(245, 236, 216, 0.45) 100%);
+      background-size: 24px 24px, 19px 19px, 100% 100%;
+      background-position: 0 0, 9px 11px, 0 0;
+    }
+
+
+    /* Accessible focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--gold-dark);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+
+    a {
+      color: inherit;
+    }
+
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+
+    /* Outer desktop presentation stage so mobile fills 100% and desktop looks like a luxury printed card */
+    .invitation-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      background-color: var(--ivory);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+
+    /* ============================================================
+       SCREEN 0: GATE — SEALED MAROON ENVELOPE
+       ============================================================ */
+    .envelope-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 30%, #7C192E 0%, #4E0D1B 100%);
+      overflow: hidden;
+      transition: opacity 550ms var(--ease-gentle), visibility 550ms var(--ease-gentle);
+    }
+
+
+    .envelope-gate.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+
+    .envelope-skip {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 16px;
+      z-index: 1030;
+      background: rgba(251, 246, 234, 0.12);
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      transition: background 250ms ease, color 250ms ease;
+    }
+
+
+    .envelope-skip:hover,
+    .envelope-skip:focus-visible {
+      background: rgba(201, 162, 75, 0.25);
+      color: #FFFDF8;
+    }
+
+
+    .envelope-stage {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      min-height: 580px;
+      background-color: var(--maroon);
+      perspective: 1400px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+
+    /* Embossed gold damask pattern across the maroon envelope */
+    .envelope-damask {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23E7CE8A' stroke-width='0.9'%3E%3Cpath d='M48 8 C56 22, 70 28, 88 48 C70 68, 56 74, 48 88 C40 74, 26 68, 8 48 C26 28, 40 22, 48 8 Z'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3Ccircle cx='48' cy='48' r='4' fill='%23C9A24B' fill-opacity='0.35'/%3E%3Cpath d='M48 22 Q54 34 48 38 Q42 34 48 22 Z'/%3E%3Cpath d='M48 74 Q54 62 48 58 Q42 62 48 74 Z'/%3E%3Cpath d='M22 48 Q34 42 38 48 Q34 54 22 48 Z'/%3E%3Cpath d='M74 48 Q62 42 58 48 Q62 54 74 48 Z'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='96' cy='0' r='8'/%3E%3Ccircle cx='0' cy='96' r='8'/%3E%3Ccircle cx='96' cy='96' r='8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+
+
+    /* Double gold hairline frame on the envelope */
+    .envelope-border {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+
+    .envelope-border::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 0.75px solid rgba(201, 162, 75, 0.35);
+    }
+
+
+    /* Ivory invitation card nested inside the envelope pocket */
+    .envelope-card-preview {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 16%;
+      bottom: 8%;
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      text-align: center;
+      transform: translateY(18%) scale(0.94);
+      opacity: 0.96;
+      transition: transform 720ms var(--ease-gentle), opacity 500ms ease, inset 720ms var(--ease-gentle);
+    }
+
+
+    .envelope-card-preview::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 162, 75, 0.65);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+
+    .envelope-card-preview .preview-dev {
+      font-family: var(--font-dev);
+      font-size: 16px;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+
+
+    .envelope-card-preview .preview-names {
+      font-family: var(--font-script);
+      font-size: 42px;
+      color: var(--maroon);
+      line-height: 1.15;
+    }
+
+
+    .envelope-card-preview .preview-date {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 12px;
+    }
+
+
+    /* Envelope pocket folds (left, right, bottom) covering the card */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+
+    .envelope-pocket svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+
+    /* 3D folded top triangular flap */
+    .envelope-flap-wrap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52%;
+      z-index: 7;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 680ms var(--ease-gentle);
+      pointer-events: none;
+    }
+
+
+    .envelope-flap-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+    }
+
+
+    .envelope-flap-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(24, 4, 8, 0.42));
+    }
+
+
+    .envelope-flap-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateX(180deg);
+      backface-visibility: hidden;
+    }
+
+
+    .envelope-flap-back svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+
+    /* Round burgundy wax seal right where the triangular flap meets the body */
+    .wax-seal-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      transition: transform 420ms var(--ease-gentle), opacity 380ms ease;
+    }
+
+
+    .wax-seal-btn {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 260ms var(--ease-gentle);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    .wax-seal-btn:hover {
+      transform: scale(1.05);
+    }
+
+
+    .wax-seal-btn:active {
+      transform: scale(0.97);
+    }
+
+
+    .wax-seal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 8px 16px rgba(24, 3, 8, 0.55));
+    }
+
+
+    .wax-seal-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-dev);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #F4DB96;
+      text-shadow:
+        0 1px 0 rgba(70, 12, 22, 0.85),
+        0 -1px 1px rgba(255, 240, 194, 0.55),
+        0 2px 6px rgba(32, 4, 10, 0.45);
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      padding: 0 8px;
+      text-align: center;
+    }
+
+
+    .seal-prompt {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(54, 9, 19, 0.72);
+      border: 1px solid rgba(201, 162, 75, 0.4);
+      padding: 7px 16px;
+      border-radius: 999px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+
+    .envelope-monogram-bottom {
+      position: absolute;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      z-index: 8;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 350ms ease;
+    }
+
+
+    .envelope-monogram-bottom p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(244, 214, 214, 0.85);
+      letter-spacing: 0.06em;
+    }
+
+
+    /* Envelope opening animation states */
+    .envelope-gate.is-opening .wax-seal-wrap {
+      transform: translate(-50%, -68%) scale(1.12);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+
+    .envelope-gate.is-opening .envelope-monogram-bottom {
+      opacity: 0;
+    }
+
+
+    .envelope-gate.is-flap-open .envelope-flap-wrap {
+      transform: rotateX(172deg);
+      z-index: 1;
+    }
+
+
+    .envelope-gate.is-card-sliding .envelope-card-preview {
+      z-index: 9;
+      transform: translateY(-6%) scale(1.06);
+    }
+
+
+    .envelope-gate.is-card-expanding .envelope-card-preview {
+      z-index: 12;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 0;
+      transform: translateY(0) scale(1);
+    }
+
+
+    /* ============================================================
+       MAIN INVITATION FLOW & COMMON STATIONERY ELEMENTS
+       ============================================================ */
+    main.invitation-content {
+      position: relative;
+      z-index: 1;
+      padding-bottom: 40px;
+    }
+
+
+    .scene {
+      position: relative;
+      padding: 48px 18px;
+      overflow: hidden;
+    }
+
+
+    .scene-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 24px;
+      opacity: 0.9;
+    }
+
+
+    .scene-divider svg {
+      width: 100%;
+      max-width: 300px;
+      height: 22px;
+    }
+
+
+    .stationery-frame {
+      position: relative;
+      background: var(--ivory);
+      border: 1.25px solid rgba(201, 162, 75, 0.78);
+      border-radius: 10px;
+      padding: 28px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+
+    .stationery-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 0.75px solid rgba(201, 162, 75, 0.42);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      text-align: center;
+      margin: 0 0 8px;
+    }
+
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--maroon);
+      text-align: center;
+      margin: 0 0 12px;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+
+    .section-heading-script {
+      font-family: var(--font-script);
+      font-size: 40px;
+      font-weight: 400;
+      color: var(--maroon);
+      text-align: center;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+
+
+    /* Buttons */
+    .btn-primary,
+    .btn-outline,
+    .btn-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 999px;
+      transition: background 240ms ease, color 240ms ease, border-color 240ms ease, transform 200ms ease, box-shadow 240ms ease;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+
+    .btn-primary {
+      background: var(--maroon);
+      color: var(--ivory);
+      border: 1.5px solid var(--maroon);
+      box-shadow: 0 4px 12px rgba(107, 20, 38, 0.22);
+    }
+
+
+    .btn-primary:hover {
+      background: var(--maroon-soft);
+      border-color: var(--maroon-soft);
+    }
+
+
+    .btn-outline {
+      background: rgba(251, 246, 234, 0.9);
+      color: var(--maroon);
+      border: 1.25px solid var(--gold);
+    }
+
+
+    .btn-outline:hover {
+      background: var(--ivory-warm);
+      border-color: var(--maroon);
+    }
+
+
+    .btn-soft {
+      background: var(--blush-soft);
+      color: var(--maroon);
+      border: 1px solid rgba(107, 20, 38, 0.2);
+    }
+
+
+    .btn-soft:hover {
+      background: var(--blush);
+    }
+
+
+    .btn-primary:active,
+    .btn-outline:active,
+    .btn-soft:active {
+      transform: scale(0.98);
+    }
+
+
+    /* ============================================================
+       SCREEN 1: NAMES
+       ============================================================ */
+    .scene-names {
+      padding-top: 0;
+      padding-bottom: 36px;
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+
+    .marigold-toran {
+      width: calc(100% + 36px);
+      margin-left: -18px;
+      margin-right: -18px;
+      display: block;
+      position: relative;
+      z-index: 3;
+      filter: drop-shadow(0 5px 8px rgba(59, 27, 34, 0.14));
+    }
+
+
+    /* Falling petals layer */
+    .petals-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      opacity: 0;
+      animation: petalFall var(--dur, 11s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.78;
+      }
+      50% {
+        transform: translate3d(var(--sway, 22px), 44vh, 0) rotate(170deg);
+        opacity: 0.65;
+      }
+      88% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 22px) * -0.7), 88vh, 0) rotate(330deg);
+        opacity: 0;
+      }
+    }
+
+
+    .names-card {
+      position: relative;
+      z-index: 3;
+      margin-top: -8px;
+      padding: 28px 16px 26px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+
+    .corner-flower {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+
+    .corner-flower.tl { top: 6px; left: 6px; }
+    .corner-flower.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner-flower.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner-flower.br { bottom: 6px; right: 6px; transform: scale(-1); }
+
+
+    .embossed-leaf-bg {
+      position: absolute;
+      opacity: 0.12;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+
+    .embossed-leaf-bg.left {
+      left: -20px;
+      top: 32%;
+      width: 110px;
+    }
+
+
+    .embossed-leaf-bg.right {
+      right: -20px;
+      top: 32%;
+      width: 110px;
+      transform: scaleX(-1);
+    }
+
+
+    .invocation-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-dev);
+      font-size: 16px;
+      color: var(--maroon);
+      margin: 0 0 6px;
+      letter-spacing: 0.03em;
+    }
+
+
+    .shubh-heading {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-dev);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--gold-dark);
+      margin: 0 0 18px;
+      letter-spacing: 0.04em;
+    }
+
+
+    /* Scalloped Gold Arch framing the couple names */
+    .names-arch-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 310px;
+      margin: 0 auto 20px;
+      padding: 44px 20px 34px;
+    }
+
+
+    .names-arch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+
+    .couple-names {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+
+    .couple-name-line {
+      font-family: var(--font-script);
+      font-size: clamp(48px, 14.5vw, 64px);
+      font-weight: 400;
+      color: var(--maroon);
+      line-height: 1.04;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+
+    .couple-amp {
+      font-family: var(--font-script);
+      font-size: clamp(32px, 9vw, 40px);
+      color: var(--gold-dark);
+      line-height: 0.9;
+      margin: 2px 0;
+    }
+
+
+    .parents-block {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto 14px;
+      max-width: 340px;
+    }
+
+
+    .parents-label {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 0 6px;
+    }
+
+
+    .parents-names {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+
+    .parents-connector {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--gold-dark);
+      margin: 4px 0;
+    }
+
+
+    .grandparents-block {
+      position: relative;
+      z-index: 2;
+      margin: 12px auto 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(201, 162, 75, 0.45);
+      max-width: 320px;
+    }
+
+
+    .blessing-line {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-style: italic;
+      color: var(--ink);
+      max-width: 330px;
+      margin: 16px auto 4px;
+      line-height: 1.55;
+    }
+
+
+    .scroll-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 18px;
+      color: var(--gold-dark);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      align-self: center;
+    }
+
+
+    .scroll-cue-arrow {
+      animation: gentleBob 2.2s ease-in-out infinite;
+    }
+
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+
+    /* ============================================================
+       SCREEN 2: SAVE THE DATE — SCRATCH HEART
+       ============================================================ */
+    .scene-scratch {
+      text-align: center;
+    }
+
+
+    .scratch-instruction {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0 auto 20px;
+      max-width: 300px;
+    }
+
+
+    .scratch-stage {
+      position: relative;
+      width: 296px;
+      height: 274px;
+      margin: 0 auto 18px;
+      max-width: 100%;
+    }
+
+
+    .scratch-underneath {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 26px 46px;
+      text-align: center;
+      background: transparent;
+      z-index: 1;
+    }
+
+
+    .scratch-heart-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 20px rgba(107, 20, 38, 0.14));
+    }
+
+
+    .scratch-reveal-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+
+    .scratch-reveal-title {
+      font-family: var(--font-script);
+      font-size: 32px;
+      color: var(--maroon);
+      line-height: 1.05;
+      margin: 0;
+    }
+
+
+    .scratch-reveal-date {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 2px 0 0;
+    }
+
+
+    .scratch-reveal-time {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin: 2px 0 0;
+    }
+
+
+    .scratch-reveal-venue {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
+      max-width: 195px;
+      line-height: 1.3;
+    }
+
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      touch-action: none;
+      cursor: crosshair;
+      transition: opacity 550ms var(--ease-gentle);
+    }
+
+
+    .scratch-canvas.is-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+
+    .scratch-status-line {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 10px 0 0;
+      min-height: 18px;
+    }
+
+
+    /* ============================================================
+       SCREEN 3: COUNTDOWN
+       ============================================================ */
+    .scene-countdown {
+      text-align: center;
+    }
+
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 360px;
+      margin: 20px auto 24px;
+    }
+
+
+    .countdown-unit {
+      background: linear-gradient(180deg, #FFFDF8 0%, var(--ivory-warm) 100%);
+      border: 1px solid rgba(201, 162, 75, 0.7);
+      border-radius: 8px;
+      padding: 14px 4px 12px;
+      box-shadow: 0 4px 12px rgba(59, 27, 34, 0.07);
+      position: relative;
+    }
+
+
+    .countdown-unit::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 0.5px solid rgba(201, 162, 75, 0.3);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+
+    .countdown-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 8vw, 34px);
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    .countdown-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-top: 6px;
+    }
+
+
+    .countdown-begun {
+      font-family: var(--font-script);
+      font-size: 38px;
+      color: var(--maroon);
+      margin: 18px 0 22px;
+      line-height: 1.2;
+    }
+
+
+    .calendar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+
+    .calendar-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+
+    .calendar-actions-row > * {
+      flex: 1 1 135px;
+    }
+
+
+    /* ============================================================
+       SCREEN 4: WEDDING FESTIVITIES (CAROUSEL)
+       ============================================================ */
+    .scene-festivities {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+
+    .floral-rule-heading {
+      padding: 0 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+
+    .floral-rule-svg {
+      display: block;
+      width: 100%;
+      max-width: 280px;
+      height: 18px;
+      margin: 6px auto;
+    }
+
+
+    /* Ceremony navigation chips */
+    .ceremony-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 18px 12px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+
+    .ceremony-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    .ceremony-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.25px solid rgba(201, 162, 75, 0.55);
+      background: #FFFDF8;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      transition: background 220ms ease, color 220ms ease, border-color 220ms ease, transform 200ms ease;
+    }
+
+
+    .ceremony-chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(59, 27, 34, 0.25);
+      flex-shrink: 0;
+    }
+
+
+    .ceremony-chip.is-active {
+      background: var(--chip-accent, var(--maroon));
+      color: var(--chip-ink, #FFFDF8);
+      border-color: var(--chip-accent, var(--maroon));
+      box-shadow: 0 4px 10px rgba(59, 27, 34, 0.16);
+    }
+
+
+    .ceremony-chip.is-active .ceremony-chip-dot {
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+
+    /* Carousel controls bar */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 20px 10px;
+    }
+
+
+    .carousel-counter {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+
+    .carousel-nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+
+    .carousel-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.25px solid var(--gold);
+      background: #FFFDF8;
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 200ms ease, color 200ms ease, opacity 200ms ease;
+    }
+
+
+    .carousel-nav-btn:hover:not(:disabled) {
+      background: var(--maroon);
+      color: var(--ivory);
+      border-color: var(--maroon);
+    }
+
+
+    .carousel-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+
+    /* Horizontal swipe carousel with peek sliver of next card */
+    .ceremony-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 18px;
+      padding: 8px 18px 18px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+
+    .ceremony-track::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    .ceremony-card {
+      flex: 0 0 84%;
+      max-width: 344px;
+      scroll-snap-align: start;
+      background: var(--ivory);
+      border: 1.25px solid rgba(201, 162, 75, 0.82);
+      border-radius: 12px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+
+    .ceremony-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 0.75px solid rgba(201, 162, 75, 0.38);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+
+    .ceremony-top-ornament {
+      position: relative;
+      padding: 16px 16px 8px;
+      background: linear-gradient(180deg, var(--card-tint, rgba(201, 162, 75, 0.14)) 0%, rgba(251, 246, 234, 0) 100%);
+      border-bottom: 1px dashed rgba(201, 162, 75, 0.38);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+
+    .ceremony-top-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--card-accent, var(--maroon));
+    }
+
+
+    .ceremony-motif-wrap {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+
+    /* Interactive decorative flourishes */
+    .flourish-btn {
+      background: transparent;
+      border: none;
+      padding: 4px;
+      border-radius: 8px;
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    .flourish-hint {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      opacity: 0.78;
+    }
+
+
+    .diya-flame {
+      transform-origin: center bottom;
+      opacity: 0.25;
+      transform: scale(0.7);
+      transition: opacity 350ms ease, transform 350ms ease;
+    }
+
+
+    .flourish-btn.is-lit .diya-flame {
+      opacity: 1;
+      transform: scale(1);
+      animation: flameFlicker 1.5s ease-in-out infinite alternate;
+    }
+
+
+    .diya-glow {
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+
+    .flourish-btn.is-lit .diya-glow {
+      opacity: 0.75;
+    }
+
+
+    @keyframes flameFlicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.07, 0.96) rotate(2deg); }
+    }
+
+
+    .dhol-art {
+      transition: transform 250ms ease;
+    }
+
+
+    .flourish-btn.is-bouncing .dhol-art {
+      animation: dholBounce 520ms var(--ease-gentle);
+    }
+
+
+    @keyframes dholBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.09, 0.93) rotate(-4deg); }
+      55% { transform: scale(0.96, 1.05) rotate(3deg); }
+      80% { transform: scale(1.03, 0.98) rotate(-1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+
+    .butterfly-art {
+      transition: transform 650ms var(--ease-gentle), opacity 650ms ease;
+    }
+
+
+    .flourish-btn.is-fluttering .butterfly-art {
+      transform: translate(28px, -28px) rotate(-16deg) scale(0.88);
+      opacity: 0.18;
+    }
+
+
+    .ceremony-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+
+    .ceremony-title {
+      font-family: var(--font-script);
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--maroon);
+      margin: 0 0 12px;
+      line-height: 1.08;
+    }
+
+
+    .ceremony-details {
+      background: rgba(255, 253, 248, 0.8);
+      border: 1px solid rgba(201, 162, 75, 0.35);
+      border-radius: 8px;
+      padding: 12px 12px;
+      margin-bottom: 14px;
+    }
+
+
+    .ceremony-date {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+
+    .ceremony-time-line {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--maroon);
+      margin: 2px 0;
+    }
+
+
+    .ceremony-dual-times {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 6px 0;
+      padding: 6px 8px;
+      background: rgba(107, 20, 38, 0.05);
+      border-radius: 6px;
+    }
+
+
+    .ceremony-dual-times .ceremony-time-line {
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+
+    .ceremony-venue {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 6px 0 0;
+    }
+
+
+    .dress-code-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #FFFDF8;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+
+    .swatch-group {
+      display: inline-flex;
+      align-items: center;
+    }
+
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #FFFDF8;
+      box-shadow: 0 0 0 1px rgba(59, 27, 34, 0.25);
+      display: inline-block;
+    }
+
+
+    .swatch-dot + .swatch-dot {
+      margin-left: -4px;
+    }
+
+
+    .ceremony-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+
+    .ceremony-actions > * {
+      flex: 1;
+      padding: 10px 8px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+
+
+    /* ============================================================
+       SCREEN 5: OUR STORY (PEGGED COURTYARD CARDS / PHOTO CAROUSEL)
+       ============================================================ */
+    .scene-story {
+      padding-left: 0;
+      padding-right: 0;
+      background:
+        linear-gradient(180deg, rgba(244, 214, 214, 0.18) 0%, rgba(245, 236, 216, 0.42) 50%, rgba(251, 246, 234, 0) 100%);
+    }
+
+
+    .story-header {
+      padding: 0 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+
+    .story-subtitle {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+
+    .courtyard-wall {
+      position: relative;
+      padding-top: 22px;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(201, 162, 75, 0.05) 0px,
+          rgba(201, 162, 75, 0.05) 1px,
+          transparent 1px,
+          transparent 26px
+        );
+    }
+
+
+    /* Twine line stretched across courtyard */
+    .courtyard-twine {
+      position: absolute;
+      top: 32px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(155, 119, 42, 0.35), rgba(155, 119, 42, 0.85), rgba(155, 119, 42, 0.35));
+      pointer-events: none;
+    }
+
+
+    .story-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 18px;
+      padding: 18px 18px 22px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+
+    .story-track::-webkit-scrollbar {
+      display: none;
+    }
+
+
+    .story-card {
+      flex: 0 0 78%;
+      max-width: 290px;
+      scroll-snap-align: start;
+      position: relative;
+      background: #FFFDF8;
+      border: 1px solid rgba(201, 162, 75, 0.65);
+      border-radius: 6px;
+      padding: 26px 18px 20px;
+      box-shadow: 0 10px 22px rgba(59, 27, 34, 0.11);
+      transform: rotate(var(--tilt, -0.8deg));
+      transition: transform 300ms var(--ease-gentle);
+    }
+
+
+    .story-card:nth-child(even) {
+      --tilt: 0.9deg;
+    }
+
+
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 0.75px solid rgba(201, 162, 75, 0.32);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+
+    /* Antique gold/wood peg at top center */
+    .story-peg {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 28px;
+      background: linear-gradient(90deg, #A98332 0%, #DFC072 50%, #946F24 100%);
+      border-radius: 3px;
+      box-shadow: 0 3px 6px rgba(59, 27, 34, 0.28);
+    }
+
+
+    .story-peg::after {
+      content: "";
+      position: absolute;
+      top: 11px;
+      left: 1px;
+      right: 1px;
+      height: 3px;
+      background: rgba(59, 27, 34, 0.35);
+    }
+
+
+    .story-card-title {
+      font-family: var(--font-script);
+      font-size: 31px;
+      color: var(--maroon);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+
+    .story-card-line {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+
+    .story-card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(201, 162, 75, 0.45);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+
+    .story-photo-card {
+      padding: 14px 14px 18px;
+    }
+
+
+    .story-photo-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+
+    /* ============================================================
+       SCREEN 6: GRAND RECEPTION SHOWCASE
+       ============================================================ */
+    .reception-card {
+      position: relative;
+      border-radius: 12px;
+      padding: 10px;
+      background: linear-gradient(135deg, #D5B36A 0%, #F7ECCD 28%, #B9923F 52%, #FAF1DA 76%, #C9A24B 100%);
+      box-shadow: 0 14px 34px rgba(59, 27, 34, 0.16);
+    }
+
+
+    .reception-inner {
+      position: relative;
+      border-radius: 8px;
+      padding: 10px 20px 28px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(239, 226, 198, 0.92) 0%, rgba(251, 246, 234, 0.98) 65%);
+      border: 1px solid rgba(201, 162, 75, 0.7);
+      overflow: hidden;
+    }
+
+
+    .reception-inner::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+
+    .chandelier-arc {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+      margin: -6px auto 4px;
+    }
+
+
+    .reception-title {
+      font-family: var(--font-script);
+      font-size: 44px;
+      font-weight: 400;
+      color: var(--maroon);
+      margin: 4px 0 10px;
+      line-height: 1.08;
+    }
+
+
+    .reception-datetime {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+
+    .reception-venue {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--maroon);
+      margin: 0 0 16px;
+    }
+
+
+    /* ============================================================
+       SCREEN 7: HOW TO REACH — THE ONLY PULL-DOWN PARCHMENT SCROLL
+       ============================================================ */
+    .scene-venue {
+      text-align: center;
+    }
+
+
+    .scroll-widget {
+      max-width: 360px;
+      margin: 18px auto 0;
+      position: relative;
+    }
+
+
+    /* Antique gold turned rollers */
+    .scroll-roller {
+      position: relative;
+      height: 24px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #E8CF8E 0%, #C9A24B 42%, #8F6A20 82%, #B58D38 100%);
+      box-shadow: 0 5px 12px rgba(59, 27, 34, 0.25);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+
+    .scroll-roller::before,
+    .scroll-roller::after {
+      content: "";
+      width: 16px;
+      height: 30px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #F0DB9F 0%, #B99037 55%, #7E5B18 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 3px 6px rgba(59, 27, 34, 0.25);
+      margin: 0 -6px;
+    }
+
+
+    .scroll-roller-ring {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: rgba(78, 13, 27, 0.3);
+    }
+
+
+    .scroll-roller-ring.left { left: 22px; }
+    .scroll-roller-ring.right { right: 22px; }
+
+
+    /* Unrolling parchment sheet between the rollers */
+    .scroll-parchment-viewport {
+      width: calc(100% - 26px);
+      margin: -4px auto;
+      overflow: hidden;
+      height: 16px;
+      background: linear-gradient(90deg, #EFE3C7 0%, #FBF6EA 12%, #FBF6EA 88%, #EFE3C7 100%);
+      border-left: 1px solid rgba(201, 162, 75, 0.65);
+      border-right: 1px solid rgba(201, 162, 75, 0.65);
+      box-shadow: inset 0 8px 14px rgba(59, 27, 34, 0.12), inset 0 -8px 14px rgba(59, 27, 34, 0.12);
+      transition: height 480ms var(--ease-gentle);
+      position: relative;
+      z-index: 2;
+    }
+
+
+    .scroll-parchment-viewport.is-dragging {
+      transition: none;
+    }
+
+
+    .scroll-parchment-inner {
+      padding: 20px 16px 24px;
+      opacity: 0.2;
+      transition: opacity 360ms ease;
+    }
+
+
+    .scroll-widget.is-open .scroll-parchment-inner,
+    .scroll-widget.is-peeking .scroll-parchment-inner {
+      opacity: 1;
+    }
+
+
+    .jaipur-lakescape {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid rgba(201, 162, 75, 0.6);
+      display: block;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(59, 27, 34, 0.1);
+    }
+
+
+    .venue-scroll-title {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--maroon);
+      margin: 0 0 6px;
+    }
+
+
+    .venue-scroll-address {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+      margin: 0 auto 16px;
+      max-width: 270px;
+      line-height: 1.45;
+    }
+
+
+    .venue-scroll-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+
+    .copy-feedback {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--maroon);
+      min-height: 18px;
+      margin: 8px 0 0;
+    }
+
+
+    /* Maroon silk tassel & gold bead attached to lower roller */
+    .tassel-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+      margin-top: -2px;
+    }
+
+
+    .tassel-handle {
+      background: transparent;
+      border: none;
+      padding: 2px 24px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: none;
+      cursor: grab;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    .tassel-handle:active {
+      cursor: grabbing;
+    }
+
+
+    .tassel-label {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-top: 6px;
+      background: rgba(244, 214, 214, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(107, 20, 38, 0.2);
+    }
+
+
+    .scroll-widget.is-open .tassel-label {
+      opacity: 0.72;
+      font-size: 10.5px;
+    }
+
+
+    /* ============================================================
+       SCREEN 8: KINDLY REPLY — RSVP
+       ============================================================ */
+    .rsvp-panel {
+      max-width: 390px;
+      margin: 0 auto;
+    }
+
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+      text-align: left;
+    }
+
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    .field-label,
+    .field-group legend {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      padding: 0;
+      margin-bottom: 4px;
+    }
+
+
+    .blush-input,
+    .blush-select,
+    .blush-textarea {
+      width: 100%;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink);
+      background-color: var(--blush-soft);
+      border: 1.25px solid rgba(201, 162, 75, 0.55);
+      border-radius: 8px;
+      padding: 11px 13px;
+      transition: border-color 200ms ease, background-color 200ms ease;
+    }
+
+
+    .blush-input:focus,
+    .blush-select:focus,
+    .blush-textarea:focus {
+      background-color: #FFFDFB;
+      border-color: var(--maroon);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(244, 214, 214, 0.65);
+    }
+
+
+    .blush-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+
+    .attendance-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+
+    .attendance-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--blush-soft);
+      border: 1.25px solid rgba(201, 162, 75, 0.45);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--ink);
+    }
+
+
+    .attendance-option input[type="radio"] {
+      accent-color: var(--maroon);
+      width: 17px;
+      height: 17px;
+      margin: 0;
+    }
+
+
+    .ceremony-checkboxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+
+    .ceremony-check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      background: var(--blush-soft);
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+
+    .ceremony-check-label input[type="checkbox"] {
+      accent-color: var(--maroon);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+
+    .rsvp-result-box {
+      margin-top: 18px;
+      padding: 16px 14px;
+      background: #FFFDF8;
+      border: 1.25px solid var(--gold);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+
+    .rsvp-result-box[hidden] {
+      display: none;
+    }
+
+
+    .rsvp-result-note {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+
+    .rsvp-preview-text {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      background: var(--blush-soft);
+      border: 1px dashed rgba(107, 20, 38, 0.25);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: left;
+      white-space: pre-wrap;
+      margin: 0 0 12px;
+    }
+
+
+    .rsvp-result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+
+    /* ============================================================
+       SCREEN 9: THANK YOU
+       ============================================================ */
+    .scene-thankyou {
+      text-align: center;
+      padding-bottom: 92px;
+    }
+
+
+    .thankyou-rose {
+      width: 92px;
+      height: auto;
+      display: block;
+      margin: 12px auto 14px;
+    }
+
+
+    .closing-line {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+
+    .wedding-hashtag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      background: rgba(201, 162, 75, 0.12);
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin: 4px 0 22px;
+    }
+
+
+    .share-block-title {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 6px 0 12px;
+    }
+
+
+    .share-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+
+    .share-row > * {
+      flex: 1 1 95px;
+      padding: 10px 10px;
+      font-size: 11px;
+    }
+
+
+    .share-status {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--maroon);
+      min-height: 18px;
+      margin: 10px 0 0;
+    }
+
+
+    /* ============================================================
+       FLOATING MUSIC CONTROL (BOTTOM-RIGHT, CLEAR OF CONTROLS)
+       ============================================================ */
+    .music-fab {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 900;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid #F2DC9F;
+      background: linear-gradient(145deg, #D9B45D 0%, #B38A30 100%);
+      color: #3B1B22;
+      box-shadow: 0 6px 18px rgba(59, 27, 34, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+
+    .music-fab:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 22px rgba(59, 27, 34, 0.42);
+    }
+
+
+    .music-fab.is-playing::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201, 162, 75, 0.65);
+      animation: musicPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+
+    @keyframes musicPulse {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+
+    /* ============================================================
+       REDUCED MOTION — TURN OFF FALLING PETALS & 3D FLIPS (FADES)
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+
+      .petals-layer,
+      .petal {
+        display: none !important;
+        animation: none !important;
+      }
+
+
+      .scroll-cue-arrow,
+      .music-fab.is-playing::after,
+      .flourish-btn.is-lit .diya-flame,
+      .flourish-btn.is-bouncing .dhol-art {
+        animation: none !important;
+      }
+
+
+      .envelope-flap-wrap {
+        transition: opacity 280ms ease !important;
+      }
+
+
+      .envelope-gate.is-flap-open .envelope-flap-wrap {
+        transform: none !important;
+        opacity: 0;
+      }
+
+
+      .envelope-card-preview {
+        transition: opacity 280ms ease !important;
+        transform: none !important;
+      }
+
+
+      .envelope-gate.is-card-sliding .envelope-card-preview,
+      .envelope-gate.is-card-expanding .envelope-card-preview {
+        transform: none !important;
+      }
+
+
+      .story-card {
+        transform: none !important;
+      }
+
+
+      .flourish-btn.is-fluttering .butterfly-art {
+        transform: none !important;
+        opacity: 0.4;
+      }
+    }
+
+
+    /* Extra polish for 360px narrow screens */
+    @media (max-width: 374px) {
+      .scene {
+        padding: 40px 14px;
+      }
+
+
+      .marigold-toran {
+        width: calc(100% + 28px);
+        margin-left: -14px;
+        margin-right: -14px;
+      }
+
+
+      .ceremony-checkboxes {
+        grid-template-columns: 1fr;
+      }
+
+
+      .scratch-stage {
+        width: 274px;
+        height: 254px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- ============================================================
+       SCREEN 0: GATE — SEALED MAROON ENVELOPE
+       ============================================================ -->
+  <div id="envelope-gate" class="envelope-gate" role="dialog" aria-modal="true" aria-label="Sealed wedding invitation envelope">
+    <button type="button" id="envelope-skip" class="envelope-skip">Skip</button>
+
+
+    <div class="envelope-stage">
+      <div class="envelope-damask" aria-hidden="true"></div>
+      <div class="envelope-border" aria-hidden="true"></div>
+
+
+      <!-- Ivory invitation card rising out when seal is tapped -->
+      <div class="envelope-card-preview" aria-hidden="true">
+        <div class="preview-dev">॥ शुभ विवाह ॥</div>
+        <div class="preview-names" id="preview-couple-names">Kabir &amp; Meera</div>
+        <div class="preview-date">20 February 2027 · Jaipur</div>
+      </div>
+
+
+      <!-- Envelope side & bottom folds -->
+      <div class="envelope-pocket" aria-hidden="true">
+        <svg viewBox="0 0 480 800" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="envLeftGrad" x1="0" y1="0" x2="1" y2="0.4">
+              <stop offset="0%" stop-color="#5D1020" />
+              <stop offset="100%" stop-color="#76192C" />
+            </linearGradient>
+            <linearGradient id="envRightGrad" x1="1" y1="0" x2="0" y2="0.4">
+              <stop offset="0%" stop-color="#5A0F1F" />
+              <stop offset="100%" stop-color="#74182B" />
+            </linearGradient>
+            <linearGradient id="envBottomGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#530E1D" />
+              <stop offset="100%" stop-color="#6F1729" />
+            </linearGradient>
+          </defs>
+          <!-- Left fold -->
+          <polygon points="0,0 240,420 0,800" fill="url(#envLeftGrad)" stroke="rgba(201,162,75,0.38)" stroke-width="1.5" />
+          <!-- Right fold -->
+          <polygon points="480,0 240,420 480,800" fill="url(#envRightGrad)" stroke="rgba(201,162,75,0.38)" stroke-width="1.5" />
+          <!-- Bottom fold -->
+          <polygon points="0,800 240,398 480,800" fill="url(#envBottomGrad)" stroke="rgba(201,162,75,0.5)" stroke-width="1.6" />
+        </svg>
+      </div>
+
+
+      <!-- 3D Triangular Flap -->
+      <div class="envelope-flap-wrap" aria-hidden="true">
+        <div class="envelope-flap-face">
+          <svg viewBox="0 0 480 420" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7B1A2F" />
+                <stop offset="100%" stop-color="#5B1020" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 480,0 240,404" fill="url(#flapGrad)" stroke="#C9A24B" stroke-width="2" />
+            <polygon points="24,10 456,10 240,376" fill="none" stroke="rgba(231,206,138,0.45)" stroke-width="1.1" />
+          </svg>
+        </div>
+        <div class="envelope-flap-back">
+          <svg viewBox="0 0 480 420" preserveAspectRatio="none">
+            <polygon points="0,0 480,0 240,404" fill="#F2E7CF" stroke="#C9A24B" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+
+      <!-- Burgundy Wax Seal with Embossed Gold Text -->
+      <div class="wax-seal-wrap">
+        <button type="button" id="wax-seal-btn" class="wax-seal-btn" aria-label="Tap the seal to open the wedding invitation">
+          <svg class="wax-seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#9A233A" />
+                <stop offset="52%" stop-color="#6B1426" />
+                <stop offset="88%" stop-color="#470A16" />
+                <stop offset="100%" stop-color="#350610" />
+              </radialGradient>
+              <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F6E2A8" />
+                <stop offset="50%" stop-color="#C9A24B" />
+                <stop offset="100%" stop-color="#9C7525" />
+              </linearGradient>
+            </defs>
+            <!-- Organic hand-stamped wax edge -->
+            <path d="M60,4 C69,3 76,8 85,10 C93,12 101,18 106,27 C111,35 116,44 116,55 C116,66 112,75 107,84 C102,93 95,101 86,107 C77,113 68,116 58,116 C48,116 38,113 30,107 C21,101 14,93 9,84 C4,75 3,65 4,55 C5,44 9,34 15,26 C21,18 29,11 38,8 C46,5 53,5 60,4 Z" fill="url(#waxGrad)" stroke="#3D0813" stroke-width="1.5" />
+            <!-- Embossed gold rim -->
+            <circle cx="60" cy="60" r="45" fill="none" stroke="url(#sealGold)" stroke-width="2.2" opacity="0.92" />
+            <circle cx="60" cy="60" r="40" fill="none" stroke="url(#sealGold)" stroke-width="0.9" stroke-dasharray="3 2.5" opacity="0.78" />
+          </svg>
+          <span class="wax-seal-text">शुभ विवाह</span>
+        </button>
+        <span class="seal-prompt">Tap the seal to open</span>
+      </div>
+
+
+      <div class="envelope-monogram-bottom" aria-hidden="true">
+        <p id="envelope-family-line">Bhatnagar &amp; Chauhan Families</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       MAIN STATIONERY EXPERIENCE (SCREENS 1 THROUGH 9)
+       ============================================================ -->
+  <div class="invitation-shell paper-surface">
+    <main id="invitation-main" class="invitation-content">
+
+
+      <!-- ========================================================
+           SCREEN 1: NAMES
+           ======================================================== -->
+      <section id="screen-names" class="scene scene-names" aria-label="Wedding couple and family blessing">
+        <!-- Falling rose and marigold petals (disabled automatically on prefers-reduced-motion) -->
+        <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
+
+
+        <!-- Marigold & Mango Leaf Garland (Toran) across the top -->
+        <svg class="marigold-toran" viewBox="0 0 480 86" aria-hidden="true">
+          <defs>
+            <radialGradient id="mariOrange" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFB833" />
+              <stop offset="55%" stop-color="#E67E17" />
+              <stop offset="100%" stop-color="#B8530A" />
+            </radialGradient>
+            <radialGradient id="mariYellow" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#FFE066" />
+              <stop offset="60%" stop-color="#E5A91C" />
+              <stop offset="100%" stop-color="#B87E0C" />
+            </radialGradient>
+            <linearGradient id="mangoLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4A7A3A" />
+              <stop offset="100%" stop-color="#284C22" />
+            </linearGradient>
+          </defs>
+          <!-- Draped green mango leaves behind -->
+          <g opacity="0.92">
+            <path d="M20,0 Q14,22 28,36 Q38,20 32,0 Z" fill="url(#mangoLeaf)" />
+            <path d="M68,6 Q62,28 76,44 Q86,28 80,6 Z" fill="url(#mangoLeaf)" />
+            <path d="M122,14 Q116,36 130,52 Q140,36 134,14 Z" fill="url(#mangoLeaf)" />
+            <path d="M182,22 Q178,46 190,62 Q202,46 196,22 Z" fill="url(#mangoLeaf)" />
+            <path d="M234,26 Q230,50 240,68 Q250,50 246,26 Z" fill="url(#mangoLeaf)" />
+            <path d="M284,22 Q278,46 290,62 Q302,46 298,22 Z" fill="url(#mangoLeaf)" />
+            <path d="M346,14 Q340,36 350,52 Q364,36 358,14 Z" fill="url(#mangoLeaf)" />
+            <path d="M400,6 Q394,28 404,44 Q418,28 412,6 Z" fill="url(#mangoLeaf)" />
+            <path d="M448,0 Q442,22 452,36 Q466,22 460,0 Z" fill="url(#mangoLeaf)" />
+          </g>
+          <!-- Gold cord swag -->
+          <path d="M-8,8 Q120,54 240,38 Q360,54 488,8" fill="none" stroke="#C9A24B" stroke-width="2" />
+          <!-- Marigold blooms strung along the swag -->
+          <g>
+            <circle cx="14" cy="14" r="12" fill="url(#mariOrange)" />
+            <circle cx="38" cy="22" r="11" fill="url(#mariYellow)" />
+            <circle cx="62" cy="29" r="12.5" fill="url(#mariOrange)" />
+            <circle cx="88" cy="35" r="11.5" fill="url(#mariYellow)" />
+            <circle cx="114" cy="40" r="13" fill="url(#mariOrange)" />
+            <circle cx="141" cy="42" r="12" fill="url(#mariYellow)" />
+            <circle cx="168" cy="43" r="12.5" fill="url(#mariOrange)" />
+            <circle cx="194" cy="42" r="11.5" fill="url(#mariYellow)" />
+            <circle cx="218" cy="40" r="12.5" fill="url(#mariOrange)" />
+            <circle cx="240" cy="42" r="14.5" fill="url(#mariYellow)" stroke="#C9A24B" stroke-width="1" />
+            <circle cx="262" cy="40" r="12.5" fill="url(#mariOrange)" />
+            <circle cx="286" cy="42" r="11.5" fill="url(#mariYellow)" />
+            <circle cx="312" cy="43" r="12.5" fill="url(#mariOrange)" />
+            <circle cx="339" cy="42" r="12" fill="url(#mariYellow)" />
+            <circle cx="366" cy="40" r="13" fill="url(#mariOrange)" />
+            <circle cx="392" cy="35" r="11.5" fill="url(#mariYellow)" />
+            <circle cx="418" cy="29" r="12.5" fill="url(#mariOrange)" />
+            <circle cx="442" cy="22" r="11" fill="url(#mariYellow)" />
+            <circle cx="466" cy="14" r="12" fill="url(#mariOrange)" />
+          </g>
+          <!-- Center gold & marigold drop tassel -->
+          <line x1="240" y1="56" x2="240" y2="70" stroke="#C9A24B" stroke-width="2" />
+          <circle cx="240" cy="74" r="7" fill="url(#mariOrange)" />
+        </svg>
+
+
+        <!-- Main Names Stationery Card -->
+        <div class="stationery-frame names-card">
+          <!-- Embossed Banana Leaves in background -->
+          <svg class="embossed-leaf-bg left" viewBox="0 0 120 220" aria-hidden="true">
+            <path d="M10,210 C18,140 50,60 110,12 C90,72 86,142 36,210 Z" fill="#4A7A3A" />
+            <path d="M14,206 Q54,116 106,16" fill="none" stroke="#2D4F22" stroke-width="2" />
+            <path d="M35,165 L68,146 M46,136 L82,114 M62,102 L94,80 M78,68 L100,50" stroke="#2D4F22" stroke-width="1.2" opacity="0.6" />
+          </svg>
+          <svg class="embossed-leaf-bg right" viewBox="0 0 120 220" aria-hidden="true">
+            <path d="M10,210 C18,140 50,60 110,12 C90,72 86,142 36,210 Z" fill="#4A7A3A" />
+            <path d="M14,206 Q54,116 106,16" fill="none" stroke="#2D4F22" stroke-width="2" />
+            <path d="M35,165 L68,146 M46,136 L82,114 M62,102 L94,80 M78,68 L100,50" stroke="#2D4F22" stroke-width="1.2" opacity="0.6" />
+          </svg>
+
+
+          <!-- Paper Roses in corners -->
+          <svg class="corner-flower tl" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M12,42 Q32,36 46,56 Q28,58 12,42 Z" fill="#5D8450" opacity="0.72" />
+            <path d="M36,12 Q48,28 64,20 Q56,36 36,12 Z" fill="#5D8450" opacity="0.72" />
+            <circle cx="28" cy="28" r="15" fill="#E8B2B8" />
+            <circle cx="28" cy="28" r="10.5" fill="#D58692" />
+            <path d="M22,28 C22,22 34,22 34,28 C34,33 25,34 25,28 C25,25 31,25 31,28" fill="none" stroke="#FFF6F6" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="48" cy="18" r="6" fill="#F4D6D6" stroke="#C9A24B" stroke-width="0.7" />
+          </svg>
+          <svg class="corner-flower tr" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M12,42 Q32,36 46,56 Q28,58 12,42 Z" fill="#5D8450" opacity="0.72" />
+            <path d="M36,12 Q48,28 64,20 Q56,36 36,12 Z" fill="#5D8450" opacity="0.72" />
+            <circle cx="28" cy="28" r="15" fill="#E8B2B8" />
+            <circle cx="28" cy="28" r="10.5" fill="#D58692" />
+            <path d="M22,28 C22,22 34,22 34,28 C34,33 25,34 25,28 C25,25 31,25 31,28" fill="none" stroke="#FFF6F6" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="48" cy="18" r="6" fill="#F4D6D6" stroke="#C9A24B" stroke-width="0.7" />
+          </svg>
+          <svg class="corner-flower bl" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M12,42 Q32,36 46,56 Q28,58 12,42 Z" fill="#5D8450" opacity="0.72" />
+            <circle cx="26" cy="26" r="12" fill="#E8B2B8" />
+            <circle cx="26" cy="26" r="8" fill="#D58692" />
+            <path d="M21,26 C21,21 31,21 31,26 C31,30 24,30 24,26" fill="none" stroke="#FFF6F6" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <svg class="corner-flower br" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M12,42 Q32,36 46,56 Q28,58 12,42 Z" fill="#5D8450" opacity="0.72" />
+            <circle cx="26" cy="26" r="12" fill="#E8B2B8" />
+            <circle cx="26" cy="26" r="8" fill="#D58692" />
+            <path d="M21,26 C21,21 31,21 31,26 C31,30 24,30 24,26" fill="none" stroke="#FFF6F6" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+
+
+          <!-- Exact Fixed Invocation (ONLY on Screen 1) -->
+          <p class="invocation-text">॥ श्री गणेशाय नमः ॥</p>
+          <h1 class="shubh-heading">॥ शुभ विवाह ॥</h1>
+
+
+          <!-- Scalloped Gold Arch framing Couple Names -->
+          <div class="names-arch-wrap">
+            <svg class="names-arch-svg" viewBox="0 0 310 264" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="archGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#DFC072" />
+                  <stop offset="50%" stop-color="#B88E35" />
+                  <stop offset="100%" stop-color="#DFC072" />
+                </linearGradient>
+              </defs>
+              <!-- Outer scalloped Rajasthani arch -->
+              <path d="M18,254 L18,112
+                       C18,92 32,84 40,74
+                       C44,58 58,52 72,46
+                       C82,30 100,28 118,24
+                       C132,12 146,12 155,4
+                       C164,12 178,12 192,24
+                       C210,28 228,30 238,46
+                       C252,52 266,58 270,74
+                       C278,84 292,92 292,112
+                       L292,254 Z"
+                    fill="rgba(255, 253, 248, 0.72)" stroke="url(#archGold)" stroke-width="2" />
+              <!-- Inner filigree hairline -->
+              <path d="M26,246 L26,115
+                       C26,98 38,91 46,81
+                       C50,67 63,61 76,55
+                       C86,41 103,38 120,34
+                       C133,23 146,22 155,14
+                       C164,22 177,23 190,34
+                       C207,38 224,41 234,55
+                       C247,61 260,67 264,81
+                       C272,91 284,98 284,115
+                       L284,246 Z"
+                    fill="none" stroke="rgba(201, 162, 75, 0.55)" stroke-width="1" />
+              <!-- Small lotus finial at apex -->
+              <circle cx="155" cy="14" r="3" fill="#C9A24B" />
+            </svg>
+
+
+            <div class="couple-names">
+              <span class="couple-name-line" id="name-groom">Kabir</span>
+              <span class="couple-amp" aria-label="and">&amp;</span>
+              <span class="couple-name-line" id="name-bride">Meera</span>
+            </div>
+          </div>
+
+
+          <!-- Parents -->
+          <div class="parents-block">
+            <p class="parents-label" id="families-kicker">Bhatnagar &amp; Chauhan Families</p>
+            <p class="parents-names" id="parents-groom">Mr. Sudhir Bhatnagar &amp; Mrs. Nisha Bhatnagar</p>
+            <p class="parents-connector">and</p>
+            <p class="parents-names" id="parents-bride">Mr. Ajay Chauhan &amp; Mrs. Pooja Chauhan</p>
+          </div>
+
+
+          <!-- Grandparents (hidden unless filled in CONFIG) -->
+          <div id="grandparents-block" class="grandparents-block" hidden>
+            <p class="parents-label">With the loving blessings of grandparents</p>
+            <p class="parents-names" id="grandparents-text"></p>
+          </div>
+
+
+          <!-- Exact Fixed Blessing Line -->
+          <p class="blessing-line" id="blessing-line">With the blessings of their families, Kabir and Meera request the pleasure of your company at their wedding.</p>
+        </div>
+
+
+        <a href="#screen-scratch" class="scroll-cue" aria-label="Scroll to Save the Date">
+          <span>Turn the page</span>
+          <svg class="scroll-cue-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </section>
+
+
+      <div class="scene-divider" aria-hidden="true">
+        <svg viewBox="0 0 300 22">
+          <line x1="10" y1="11" x2="122" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <line x1="178" y1="11" x2="290" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <path d="M150,3 L158,11 L150,19 L142,11 Z" fill="none" stroke="#C9A24B" stroke-width="1.2" />
+          <circle cx="150" cy="11" r="2.5" fill="#6B1426" />
+          <circle cx="132" cy="11" r="2" fill="#C9A24B" />
+          <circle cx="168" cy="11" r="2" fill="#C9A24B" />
+        </svg>
+      </div>
+
+
+      <!-- ========================================================
+           SCREEN 2: SAVE THE DATE — SCRATCH HEART
+           ======================================================== -->
+      <section id="screen-scratch" class="scene scene-scratch" aria-label="Save the Date scratch reveal">
+        <div class="stationery-frame">
+          <p class="section-kicker">Save the Date</p>
+          <p class="scratch-instruction">Scratch the heart to reveal our wedding date</p>
+
+
+          <div class="scratch-stage" id="scratch-stage">
+            <!-- Underneath engraved ivory heart with real selectable HTML text -->
+            <svg class="scratch-heart-bg-svg" viewBox="0 0 296 274" aria-hidden="true">
+              <defs>
+                <linearGradient id="innerHeartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF8" />
+                  <stop offset="100%" stop-color="#F9ECEA" />
+                </linearGradient>
+              </defs>
+              <path d="M148,258 C142,253 18,176 18,90 C18,42 54,14 96,14 C122,14 139,28 148,46 C157,28 174,14 200,14 C242,14 278,42 278,90 C278,176 154,253 148,258 Z"
+                    fill="url(#innerHeartFill)" stroke="#C9A24B" stroke-width="2.5" />
+              <path d="M148,248 C142,243 27,171 27,91 C27,48 59,23 96,23 C121,23 138,37 148,55 C158,37 175,23 200,23 C237,23 269,48 269,91 C269,171 154,243 148,248 Z"
+                    fill="none" stroke="rgba(201,162,75,0.45)" stroke-width="1" />
+            </svg>
+
+
+            <div class="scratch-underneath">
+              <div class="scratch-reveal-content">
+                <p class="scratch-reveal-title">Save the Date</p>
+                <p class="scratch-reveal-date">Saturday, 20 February 2027</p>
+                <p class="scratch-reveal-time">Pheras at 9:15 pm</p>
+                <p class="scratch-reveal-venue" id="scratch-venue-short">Sunset Lakeside Mandap, Jaipur</p>
+              </div>
+            </div>
+
+
+            <!-- Interactive Rose-Gold Glitter Scratch Canvas -->
+            <canvas id="scratch-canvas" class="scratch-canvas" width="296" height="274" aria-label="Scratchable rose-gold glitter heart"></canvas>
+          </div>
+
+
+          <button type="button" id="scratch-reveal-btn" class="btn-outline">Tap to reveal</button>
+          <p id="scratch-status" class="scratch-status-line" aria-live="polite"></p>
+        </div>
+      </section>
+
+
+      <div class="scene-divider" aria-hidden="true">
+        <svg viewBox="0 0 300 22">
+          <line x1="10" y1="11" x2="122" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <line x1="178" y1="11" x2="290" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <path d="M150,3 L158,11 L150,19 L142,11 Z" fill="none" stroke="#C9A24B" stroke-width="1.2" />
+          <circle cx="150" cy="11" r="2.5" fill="#6B1426" />
+        </svg>
+      </div>
+
+
+      <!-- ========================================================
+           SCREEN 3: COUNTDOWN
+           ======================================================== -->
+      <section id="screen-countdown" class="scene scene-countdown" aria-label="Countdown to the wedding">
+        <div class="stationery-frame">
+          <p class="section-kicker">Counting Down to the Pheras</p>
+          <h2 class="section-heading-script">Until Forever Begins</h2>
+          <p style="margin:0; font-family:var(--font-sans); font-size:12px; color:var(--ink-muted); letter-spacing:0.06em;">
+            Saturday, 20 February 2027 · Pheras at 9:15 pm · Sunset Lakeside Mandap, Jaipur
+          </p>
+
+
+          <div id="countdown-grid" class="countdown-grid" aria-label="Time remaining until the wedding">
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-days">--</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-hours">--</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-minutes">--</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-seconds">--</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+
+          <p id="countdown-begun" class="countdown-begun" hidden>The celebration has begun</p>
+
+
+          <div class="calendar-actions">
+            <button type="button" id="btn-add-main-ics" class="btn-primary">Add to calendar</button>
+            <div class="calendar-actions-row">
+              <button type="button" id="btn-add-all-ics" class="btn-outline">Add all six ceremonies</button>
+              <a id="btn-google-calendar" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SCREEN 4: WEDDING FESTIVITIES (SIX CEREMONIES CAROUSEL)
+           ======================================================== -->
+      <section id="screen-festivities" class="scene scene-festivities" aria-label="Wedding Festivities schedule">
+        <div class="floral-rule-heading">
+          <!-- Top Fine Floral Rule -->
+          <svg class="floral-rule-svg" viewBox="0 0 280 18" aria-hidden="true">
+            <line x1="8" y1="9" x2="108" y2="9" stroke="#C9A24B" stroke-width="0.9" />
+            <line x1="172" y1="9" x2="272" y2="9" stroke="#C9A24B" stroke-width="0.9" />
+            <path d="M114,9 Q124,2 134,9 Q124,16 114,9 Z" fill="none" stroke="#C9A24B" stroke-width="1" />
+            <path d="M146,9 Q156,2 166,9 Q156,16 146,9 Z" fill="none" stroke="#C9A24B" stroke-width="1" />
+            <circle cx="140" cy="9" r="3" fill="#6B1426" />
+          </svg>
+          <p class="section-kicker" style="margin-bottom:2px;">Six Celebrations</p>
+          <h2 class="section-heading">Wedding Festivities</h2>
+          <!-- Bottom Fine Floral Rule -->
+          <svg class="floral-rule-svg" viewBox="0 0 280 18" aria-hidden="true">
+            <line x1="8" y1="9" x2="108" y2="9" stroke="#C9A24B" stroke-width="0.9" />
+            <line x1="172" y1="9" x2="272" y2="9" stroke="#C9A24B" stroke-width="0.9" />
+            <path d="M114,9 Q124,2 134,9 Q124,16 114,9 Z" fill="none" stroke="#C9A24B" stroke-width="1" />
+            <path d="M146,9 Q156,2 166,9 Q156,16 146,9 Z" fill="none" stroke="#C9A24B" stroke-width="1" />
+            <circle cx="140" cy="9" r="3" fill="#6B1426" />
+          </svg>
+        </div>
+
+
+        <!-- Coloured Ceremony Jump Chips -->
+        <div id="ceremony-chips" class="ceremony-chips" role="tablist" aria-label="Jump to ceremony"></div>
+
+
+        <!-- Previous / Next & Counter -->
+        <div class="carousel-controls">
+          <span id="carousel-counter" class="carousel-counter" aria-live="polite">1 of 6</span>
+          <div class="carousel-nav-btns">
+            <button type="button" id="carousel-prev" class="carousel-nav-btn" aria-label="Previous ceremony">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="carousel-next" class="carousel-nav-btn" aria-label="Next ceremony">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+
+        <!-- Horizontal Swipe Carousel (populated from CONFIG.events) -->
+        <div id="ceremony-track" class="ceremony-track" aria-label="Ceremony cards"></div>
+      </section>
+
+
+      <div class="scene-divider" aria-hidden="true">
+        <svg viewBox="0 0 300 22">
+          <line x1="10" y1="11" x2="122" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <line x1="178" y1="11" x2="290" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <path d="M150,3 L158,11 L150,19 L142,11 Z" fill="none" stroke="#C9A24B" stroke-width="1.2" />
+          <circle cx="150" cy="11" r="2.5" fill="#6B1426" />
+        </svg>
+      </div>
+
+
+      <!-- ========================================================
+           SCREEN 5: OUR STORY (COURTYARD PEGGED CARDS / PHOTO CAROUSEL)
+           ======================================================== -->
+      <section id="screen-story" class="scene scene-story" aria-label="Our Story">
+        <div class="story-header">
+          <p class="section-kicker">Chapters Along the Way</p>
+          <h2 class="section-heading-script">Our Story</h2>
+          <p class="story-subtitle">Moments pinned to the courtyard wall</p>
+        </div>
+
+
+        <div class="carousel-controls" id="story-controls">
+          <span id="story-counter" class="carousel-counter">1 of 4</span>
+          <div class="carousel-nav-btns">
+            <button type="button" id="story-prev" class="carousel-nav-btn" aria-label="Previous story card">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" id="story-next" class="carousel-nav-btn" aria-label="Next story card">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+
+        <div class="courtyard-wall" id="courtyard-wall">
+          <div class="courtyard-twine" id="courtyard-twine" aria-hidden="true"></div>
+          <div id="story-track" class="story-track"></div>
+        </div>
+      </section>
+
+
+      <div class="scene-divider" aria-hidden="true">
+        <svg viewBox="0 0 300 22">
+          <line x1="10" y1="11" x2="122" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <line x1="178" y1="11" x2="290" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <path d="M150,3 L158,11 L150,19 L142,11 Z" fill="none" stroke="#C9A24B" stroke-width="1.2" />
+          <circle cx="150" cy="11" r="2.5" fill="#6B1426" />
+        </svg>
+      </div>
+
+
+      <!-- ========================================================
+           SCREEN 6: GRAND RECEPTION
+           ======================================================== -->
+      <section id="screen-reception" class="scene scene-reception" aria-label="Grand Reception">
+        <div class="reception-card">
+          <div class="reception-inner">
+            <!-- Chandelier Arc at Top -->
+            <svg class="chandelier-arc" viewBox="0 0 320 104" aria-hidden="true">
+              <defs>
+                <linearGradient id="chanGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E7CE8A" />
+                  <stop offset="50%" stop-color="#B88E35" />
+                  <stop offset="100%" stop-color="#E7CE8A" />
+                </linearGradient>
+                <radialGradient id="crystalGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFDF5" />
+                  <stop offset="100%" stop-color="#E8D7A7" />
+                </radialGradient>
+              </defs>
+              <!-- Decorative ceiling arc & swags -->
+              <path d="M16,6 Q160,46 304,6" fill="none" stroke="url(#chanGold)" stroke-width="1.5" />
+              <path d="M46,12 Q160,64 274,12" fill="none" stroke="rgba(201,162,75,0.55)" stroke-width="1" stroke-dasharray="2 3" />
+              <!-- Hanging crystal strands along the arc -->
+              <g stroke="#C9A24B" stroke-width="0.8">
+                <line x1="72" y1="22" x2="72" y2="42" />
+                <line x1="106" y1="30" x2="106" y2="54" />
+                <line x1="214" y1="30" x2="214" y2="54" />
+                <line x1="248" y1="22" x2="248" y2="42" />
+              </g>
+              <g fill="url(#crystalGlow)" stroke="#C9A24B" stroke-width="0.6">
+                <polygon points="72,40 76,47 72,53 68,47" />
+                <polygon points="106,52 110,59 106,65 102,59" />
+                <polygon points="214,52 218,59 214,65 210,59" />
+                <polygon points="248,40 252,47 248,53 244,47" />
+              </g>
+              <!-- Central tiered chandelier -->
+              <line x1="160" y1="4" x2="160" y2="30" stroke="url(#chanGold)" stroke-width="2" />
+              <ellipse cx="160" cy="36" rx="38" ry="8" fill="none" stroke="url(#chanGold)" stroke-width="1.6" />
+              <ellipse cx="160" cy="56" rx="28" ry="6.5" fill="none" stroke="url(#chanGold)" stroke-width="1.4" />
+              <ellipse cx="160" cy="72" rx="16" ry="4.5" fill="none" stroke="url(#chanGold)" stroke-width="1.2" />
+              <!-- Crystal prisms -->
+              <g fill="url(#crystalGlow)" stroke="#C9A24B" stroke-width="0.6">
+                <polygon points="126,38 129,48 126,54 123,48" />
+                <polygon points="142,42 145,52 142,58 139,52" />
+                <polygon points="160,44 163,55 160,61 157,55" />
+                <polygon points="178,42 181,52 178,58 175,52" />
+                <polygon points="194,38 197,48 194,54 191,48" />
+                <polygon points="146,60 149,69 146,74 143,69" />
+                <polygon points="174,60 177,69 174,74 171,69" />
+                <polygon points="160,76 164,86 160,94 156,86" />
+              </g>
+              <!-- Warm candlelit glow points -->
+              <g fill="#FFF5CC" opacity="0.9">
+                <circle cx="132" cy="31" r="2.2" />
+                <circle cx="149" cy="33" r="2.2" />
+                <circle cx="171" cy="33" r="2.2" />
+                <circle cx="188" cy="31" r="2.2" />
+              </g>
+            </svg>
+
+
+            <p class="section-kicker">An Evening of Celebration</p>
+            <h2 class="reception-title">Grand Reception</h2>
+            <p class="reception-datetime">Sunday, 21 February 2027 · 8:00 pm</p>
+            <p class="reception-venue">Crystal Mahal Lawns</p>
+
+
+            <div class="dress-code-row" style="margin-bottom:0;">
+              <span class="swatch-group" aria-hidden="true">
+                <span class="swatch-dot" style="background:#DFC99B;"></span>
+                <span class="swatch-dot" style="background:#221D1F;"></span>
+              </span>
+              <span><strong>Dress code:</strong> Black tie &amp; sarees</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <div class="scene-divider" aria-hidden="true">
+        <svg viewBox="0 0 300 22">
+          <line x1="10" y1="11" x2="122" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <line x1="178" y1="11" x2="290" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <path d="M150,3 L158,11 L150,19 L142,11 Z" fill="none" stroke="#C9A24B" stroke-width="1.2" />
+          <circle cx="150" cy="11" r="2.5" fill="#6B1426" />
+        </svg>
+      </div>
+
+
+      <!-- ========================================================
+           SCREEN 7: HOW TO REACH — THE ONLY PULL-DOWN SCROLL
+           ======================================================== -->
+      <section id="screen-venue" class="scene scene-venue" aria-label="How to Reach the wedding venue">
+        <p class="section-kicker">Venue Scroll</p>
+        <h2 class="section-heading">How to Reach</h2>
+
+
+        <div id="scroll-widget" class="scroll-widget">
+          <!-- Top Antique-Gold Roller -->
+          <div class="scroll-roller" aria-hidden="true">
+            <span class="scroll-roller-ring left"></span>
+            <span class="scroll-roller-ring right"></span>
+          </div>
+
+
+          <!-- Unrolling Ivory Parchment -->
+          <div id="scroll-viewport" class="scroll-parchment-viewport" aria-hidden="true">
+            <div id="scroll-inner" class="scroll-parchment-inner">
+              <!-- 1. Painted Jaipur Lakescape (no people, no deities) -->
+              <svg class="jaipur-lakescape" viewBox="0 0 320 150" role="img" aria-label="Painted Jaipur lakescape at sunset with sandstone domes and water reflections">
+                <defs>
+                  <linearGradient id="jaipurSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D99BA0" />
+                    <stop offset="48%" stop-color="#F2C8A8" />
+                    <stop offset="100%" stop-color="#FAE6C2" />
+                  </linearGradient>
+                  <linearGradient id="jaipurLake" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E9BFA5" />
+                    <stop offset="40%" stop-color="#B98A95" />
+                    <stop offset="100%" stop-color="#764B5E" />
+                  </linearGradient>
+                  <linearGradient id="aravalli" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#A67480" />
+                    <stop offset="100%" stop-color="#7C4E5D" />
+                  </linearGradient>
+                </defs>
+                <!-- Dusk sky -->
+                <rect width="320" height="96" fill="url(#jaipurSky)" />
+                <!-- Setting sun -->
+                <circle cx="222" cy="64" r="20" fill="#FFF3D2" opacity="0.92" />
+                <circle cx="222" cy="64" r="28" fill="#FFE7B3" opacity="0.35" />
+                <!-- Distant Aravalli Hills -->
+                <path d="M0,96 L0,76 Q42,56 88,72 Q140,46 196,70 Q254,50 320,68 L320,96 Z" fill="url(#aravalli)" opacity="0.72" />
+                <!-- Lake water -->
+                <rect y="94" width="320" height="56" fill="url(#jaipurLake)" />
+                <!-- Lakeside Sandstone Pavilion & Chhatris -->
+                <g fill="#7A2E3F">
+                  <!-- Main lakeside palace wall -->
+                  <rect x="26" y="76" width="114" height="20" />
+                  <!-- Arched jharokha openings -->
+                  <path d="M40,96 L40,84 Q45,79 50,84 L50,96 Z" fill="#F6D7AE" opacity="0.85" />
+                  <path d="M60,96 L60,84 Q65,79 70,84 L70,96 Z" fill="#F6D7AE" opacity="0.85" />
+                  <path d="M80,96 L80,84 Q85,79 90,84 L90,96 Z" fill="#F6D7AE" opacity="0.85" />
+                  <path d="M100,96 L100,84 Q105,79 110,84 L110,96 Z" fill="#F6D7AE" opacity="0.85" />
+                  <path d="M120,96 L120,84 Q125,79 130,84 L130,96 Z" fill="#F6D7AE" opacity="0.85" />
+                  <!-- Three Rajasthani chhatri domes -->
+                  <path d="M36,76 Q46,61 56,76 Z" />
+                  <line x1="46" y1="62" x2="46" y2="57" stroke="#C9A24B" stroke-width="1.2" />
+                  <path d="M71,76 Q85,54 99,76 Z" />
+                  <line x1="85" y1="56" x2="85" y2="50" stroke="#C9A24B" stroke-width="1.4" />
+                  <path d="M114,76 Q124,61 134,76 Z" />
+                  <line x1="124" y1="62" x2="124" y2="57" stroke="#C9A24B" stroke-width="1.2" />
+                  <!-- Distant lakeside mandap pavilion on right -->
+                  <rect x="242" y="80" width="54" height="16" />
+                  <path d="M254,80 Q269,63 284,80 Z" />
+                  <line x1="269" y1="65" x2="269" y2="59" stroke="#C9A24B" stroke-width="1.2" />
+                </g>
+                <!-- Shimmering sun & palace reflections in the lake -->
+                <g opacity="0.45">
+                  <rect x="208" y="100" width="28" height="2.5" rx="1" fill="#FFF3D2" />
+                  <rect x="202" y="107" width="40" height="2.5" rx="1" fill="#FFF3D2" />
+                  <rect x="210" y="115" width="24" height="2" rx="1" fill="#FFF3D2" />
+                  <rect x="214" y="123" width="16" height="2" rx="1" fill="#FFF3D2" />
+                  <rect x="34" y="101" width="98" height="2" rx="1" fill="#5D1C2B" />
+                  <rect x="44" y="109" width="76" height="2" rx="1" fill="#5D1C2B" />
+                  <rect x="54" y="118" width="58" height="1.8" rx="1" fill="#5D1C2B" />
+                </g>
+                <!-- Soft pink floating lotus petals on water -->
+                <ellipse cx="64" cy="134" rx="8" ry="2.2" fill="#4E6E46" opacity="0.7" />
+                <path d="M60,133 Q64,127 68,133 Z" fill="#F4D6D6" />
+                <ellipse cx="268" cy="130" rx="7" ry="2" fill="#4E6E46" opacity="0.7" />
+                <path d="M265,129 Q268,124 271,129 Z" fill="#F4D6D6" />
+              </svg>
+
+
+              <!-- 2. Venue Name -->
+              <h3 class="venue-scroll-title" id="venue-scroll-name">Sunset Lakeside Mandap</h3>
+              <!-- 3. Full Address -->
+              <p class="venue-scroll-address" id="venue-scroll-address">Sunset Lakeside Mandap, Sunset Lake Road, Jaipur, Rajasthan 302001</p>
+
+
+              <!-- 4. Two Buttons -->
+              <div class="venue-scroll-buttons">
+                <a id="venue-directions-btn" class="btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Sunset%20Lakeside%20Mandap%2C%20Sunset%20Lake%20Road%2C%20Jaipur%2C%20Rajasthan%20302001" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                <button type="button" id="venue-copy-btn" class="btn-outline">Copy address</button>
+              </div>
+              <p id="venue-copy-feedback" class="copy-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+
+
+          <!-- Bottom Movable Antique-Gold Roller -->
+          <div class="scroll-roller" aria-hidden="true">
+            <span class="scroll-roller-ring left"></span>
+            <span class="scroll-roller-ring right"></span>
+          </div>
+
+
+          <!-- Maroon Silk Tassel & Gold Bead Pull Handle -->
+          <div class="tassel-area">
+            <button type="button" id="tassel-handle" class="tassel-handle" aria-expanded="false" aria-controls="scroll-viewport">
+              <svg width="44" height="82" viewBox="0 0 44 82" aria-hidden="true">
+                <defs>
+                  <radialGradient id="goldBead" cx="35%" cy="30%" r="68%">
+                    <stop offset="0%" stop-color="#F7E5AE" />
+                    <stop offset="55%" stop-color="#C9A24B" />
+                    <stop offset="100%" stop-color="#8A641C" />
+                  </radialGradient>
+                  <linearGradient id="silkMaroon" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#4D0D1A" />
+                    <stop offset="45%" stop-color="#7F1B30" />
+                    <stop offset="100%" stop-color="#4D0D1A" />
+                  </linearGradient>
+                </defs>
+                <!-- Silk cord from roller -->
+                <line x1="22" y1="0" x2="22" y2="15" stroke="#6B1426" stroke-width="2.6" />
+                <!-- Small antique-gold bead -->
+                <circle cx="22" cy="18" r="6.5" fill="url(#goldBead)" stroke="#7F5B18" stroke-width="0.7" />
+                <!-- Gold cap collar -->
+                <rect x="16" y="25" width="12" height="4.5" rx="2" fill="url(#goldBead)" />
+                <!-- Maroon silk tassel strands -->
+                <path d="M16,29 L11,76 Q22,81 33,76 L28,29 Z" fill="url(#silkMaroon)" />
+                <g stroke="rgba(244,214,214,0.22)" stroke-width="0.9">
+                  <line x1="18" y1="30" x2="15" y2="75" />
+                  <line x1="21" y1="30" x2="20" y2="77" />
+                  <line x1="24" y1="30" x2="25" y2="77" />
+                  <line x1="27" y1="30" x2="29" y2="75" />
+                </g>
+              </svg>
+              <span id="tassel-label" class="tassel-label">Pull the tassel to reveal the venue</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+      <div class="scene-divider" aria-hidden="true">
+        <svg viewBox="0 0 300 22">
+          <line x1="10" y1="11" x2="122" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <line x1="178" y1="11" x2="290" y2="11" stroke="#C9A24B" stroke-width="0.9" opacity="0.7" />
+          <path d="M150,3 L158,11 L150,19 L142,11 Z" fill="none" stroke="#C9A24B" stroke-width="1.2" />
+          <circle cx="150" cy="11" r="2.5" fill="#6B1426" />
+        </svg>
+      </div>
+
+
+      <!-- ========================================================
+           SCREEN 8: KINDLY REPLY — RSVP
+           ======================================================== -->
+      <section id="screen-rsvp" class="scene scene-rsvp" aria-label="Kindly Reply RSVP">
+        <div class="stationery-frame rsvp-panel">
+          <p class="section-kicker">Kindly Reply</p>
+          <h2 class="section-heading-script">RSVP</h2>
+
+
+          <form id="rsvp-form" class="rsvp-form">
+            <div class="field-group">
+              <label for="rsvp-name" class="field-label">Your Name</label>
+              <input id="rsvp-name" name="guestName" type="text" class="blush-input" placeholder="Enter your full name" required autocomplete="name" />
+            </div>
+
+
+            <fieldset class="field-group">
+              <legend>Attendance</legend>
+              <div class="attendance-options">
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="Joyfully accepts" checked />
+                  <span>Joyfully accepts</span>
+                </label>
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="Might attend" />
+                  <span>Might attend</span>
+                </label>
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="Regretfully declines" />
+                  <span>Regretfully declines</span>
+                </label>
+              </div>
+            </fieldset>
+
+
+            <div class="field-group">
+              <label for="rsvp-guests" class="field-label">Number of Guests</label>
+              <select id="rsvp-guests" name="guestCount" class="blush-select">
+                <option value="1">1 guest</option>
+                <option value="2" selected>2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7">7+ guests</option>
+              </select>
+            </div>
+
+
+            <fieldset class="field-group" id="rsvp-ceremonies-fieldset">
+              <legend>Ceremonies You'll Attend</legend>
+              <div class="ceremony-checkboxes" id="rsvp-ceremonies-list"></div>
+            </fieldset>
+
+
+            <div class="field-group">
+              <label for="rsvp-message" class="field-label">Optional Message to the Couple</label>
+              <textarea id="rsvp-message" name="message" class="blush-textarea" placeholder="Warm wishes or dietary notes (optional)"></textarea>
+            </div>
+
+
+            <button type="submit" class="btn-primary" style="width:100%; padding:13px 18px;">Prepare My RSVP</button>
+          </form>
+
+
+          <!-- Honest RSVP share / WhatsApp / copy output -->
+          <div id="rsvp-result-box" class="rsvp-result-box" hidden aria-live="polite">
+            <p id="rsvp-result-note" class="rsvp-result-note"></p>
+            <div id="rsvp-preview-text" class="rsvp-preview-text"></div>
+            <div class="rsvp-result-actions">
+              <a id="rsvp-whatsapp-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp to Send</a>
+              <button type="button" id="rsvp-share-btn" class="btn-primary">Share my RSVP</button>
+              <button type="button" id="rsvp-copy-btn" class="btn-outline">Copy RSVP message</button>
+            </div>
+            <p id="rsvp-action-feedback" class="copy-feedback" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ========================================================
+           SCREEN 9: THANK YOU
+           ======================================================== -->
+      <footer id="screen-thankyou" class="scene scene-thankyou" aria-label="Thank you and share invitation">
+        <div class="stationery-frame">
+          <h2 class="section-heading-script" style="font-size:48px; margin-bottom:4px;">Thank You</h2>
+          <p class="closing-line" id="closing-line">With love, Kabir &amp; Meera</p>
+
+
+          <!-- Small Painted Rose (Inline SVG) -->
+          <svg class="thankyou-rose" viewBox="0 0 110 74" aria-hidden="true">
+            <defs>
+              <radialGradient id="roseOuter" cx="42%" cy="38%" r="62%">
+                <stop offset="0%" stop-color="#F6C8CD" />
+                <stop offset="65%" stop-color="#D47482" />
+                <stop offset="100%" stop-color="#9A3649" />
+              </radialGradient>
+              <radialGradient id="roseInner" cx="45%" cy="40%" r="58%">
+                <stop offset="0%" stop-color="#E68D99" />
+                <stop offset="100%" stop-color="#872235" />
+              </radialGradient>
+            </defs>
+            <!-- Soft painted leaves -->
+            <path d="M55,44 Q28,32 14,48 Q32,58 55,48 Z" fill="#5D8450" opacity="0.85" />
+            <path d="M55,44 Q82,32 96,48 Q78,58 55,48 Z" fill="#4F7443" opacity="0.85" />
+            <path d="M55,48 Q55,61 52,70" fill="none" stroke="#4D6E41" stroke-width="2" stroke-linecap="round" />
+            <!-- Layered rose petals -->
+            <ellipse cx="42" cy="30" rx="13" ry="11" fill="url(#roseOuter)" />
+            <ellipse cx="68" cy="30" rx="13" ry="11" fill="url(#roseOuter)" />
+            <ellipse cx="55" cy="22" rx="14" ry="12" fill="url(#roseOuter)" />
+            <ellipse cx="55" cy="36" rx="16" ry="12" fill="url(#roseOuter)" />
+            <circle cx="55" cy="29" r="11" fill="url(#roseInner)" />
+            <!-- Delicate petal swirl -->
+            <path d="M48,29 C48,23 62,23 62,29 C62,34 51,35 51,29 C51,26 58,26 58,29" fill="none" stroke="#FBE6E8" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+
+
+          <div id="hashtag-wrap">
+            <span id="wedding-hashtag" class="wedding-hashtag">#KabirWedsMeera</span>
+          </div>
+
+
+          <p class="share-block-title">Share this invitation</p>
+          <div class="share-row">
+            <button type="button" id="share-sheet-btn" class="btn-outline">Share</button>
+            <button type="button" id="share-copy-btn" class="btn-outline">Copy link</button>
+            <a id="share-whatsapp-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+          <p id="share-status" class="share-status" aria-live="polite"></p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+
+  <!-- ============================================================
+       FLOATING ANTIQUE-GOLD MUSIC CONTROL
+       ============================================================ -->
+  <button type="button" id="music-fab" class="music-fab" aria-label="Play wedding music" aria-pressed="false" title="Play / Pause music">
+    <!-- Play Icon (default until music plays) -->
+    <svg id="icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="7,4 20,12 7,20"></polygon>
+    </svg>
+    <!-- Pause Icon -->
+    <svg id="icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+      <rect x="6" y="4" width="4.5" height="16" rx="1"></rect>
+      <rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect>
+    </svg>
+  </button>
+
+
+  <script>
+    /* ==============================================================
+       CONFIG — EVERY EDITABLE VALUE LIVES HERE
+       Replace details below before publishing a new version.
+       ============================================================== */
+    const CONFIG = {
+      couple: {
+        groom: "Kabir",
+        bride: "Meera"
+      },
+      groomFamily: "Bhatnagar",
+      brideFamily: "Chauhan",
+      parents: {
+        groom: "Mr. Sudhir Bhatnagar & Mrs. Nisha Bhatnagar",
+        bride: "Mr. Ajay Chauhan & Mrs. Pooja Chauhan"
+      },
+      // Leave empty ("") to hide the grandparents block. Fill either or both to display it.
+      grandparents: "",
+
+
+      // ISO-8601 timestamp with Asia/Kolkata (+05:30) offset
+      weddingStart: "2027-02-20T21:15:00+05:30",
+
+
+      // Main wedding venue full address
+      mainVenue: "Sunset Lakeside Mandap, Sunset Lake Road, Jaipur, Rajasthan 302001",
+      mainVenueName: "Sunset Lakeside Mandap",
+      mainVenueShort: "Sunset Lakeside Mandap, Jaipur",
+
+
+      // Leave empty ("") to hide hashtag on the Thank You screen
+      hashtag: "#KabirWedsMeera",
+
+
+      // Leave empty ("") to use the phone share sheet & copy fallback.
+      // Fill with digits including country code (e.g., "919876543210") to also open prefilled WhatsApp.
+      rsvpPhone: "",
+
+
+      // Music settings:
+      // If you embed wedding-song.mp3 as base64 in musicBase64 below (with or without "data:audio/mpeg;base64,"),
+      // the site plays it on loop. Otherwise it plays the built-in soft shehnai-style Web Audio drone.
+      musicFile: "wedding-song.mp3",
+      musicBase64: "",
+
+
+      // Six ceremonies in chronological order
+      events: [
+        {
+          id: "mata-pujan",
+          title: "Mata Pujan",
+          dateLabel: "Wednesday 17 February 2027",
+          times: ["10:00 am"],
+          venue: "Chandrakala Niwas",
+          useMainAddress: false,
+          dressCode: "Traditional wear",
+          swatches: [{ name: "Saffron", hex: "#E07A22" }],
+          accentHex: "#C96A1B",
+          chipInk: "#FFFDF8",
+          tintRgba: "rgba(224, 122, 34, 0.14)",
+          icsStart: "20270217T100000",
+          icsEnd: "20270217T120000",
+          motif: "mata-pujan"
+        },
+        {
+          id: "haldi",
+          title: "Haldi",
+          dateLabel: "Thursday 18 February 2027",
+          times: ["11:00 am"],
+          venue: "Marigold Lawns",
+          useMainAddress: false,
+          dressCode: "Wear yellow",
+          swatches: [{ name: "Turmeric yellow", hex: "#E8B923" }],
+          accentHex: "#D4A112",
+          chipInk: "#3B1B22",
+          tintRgba: "rgba(232, 185, 35, 0.18)",
+          icsStart: "20270218T110000",
+          icsEnd: "20270218T130000",
+          motif: "haldi"
+        },
+        {
+          id: "mehendi",
+          title: "Mehendi",
+          dateLabel: "Thursday 18 February 2027",
+          times: ["4:00 pm"],
+          venue: "The Terrace Courtyard",
+          useMainAddress: false,
+          dressCode: "Wear green",
+          swatches: [{ name: "Emerald green", hex: "#247A52" }],
+          accentHex: "#1E6B47",
+          chipInk: "#FFFDF8",
+          tintRgba: "rgba(36, 122, 82, 0.13)",
+          icsStart: "20270218T160000",
+          icsEnd: "20270218T180000",
+          motif: "mehendi"
+        },
+        {
+          id: "sangeet",
+          title: "Sangeet",
+          dateLabel: "Friday 19 February 2027",
+          times: ["7:30 pm"],
+          venue: "Royal Darbar Hall",
+          useMainAddress: false,
+          dressCode: "Indo-western",
+          swatches: [{ name: "Plum", hex: "#6D2856" }],
+          accentHex: "#6D2856",
+          chipInk: "#FFFDF8",
+          tintRgba: "rgba(109, 40, 86, 0.13)",
+          icsStart: "20270219T193000",
+          icsEnd: "20270219T223000",
+          motif: "sangeet"
+        },
+        {
+          id: "baraat-pheras",
+          title: "Baraat & Pheras",
+          dateLabel: "Saturday 20 February 2027",
+          times: ["Baraat 7:00 pm", "Pheras 9:15 pm"],
+          venue: "Sunset Lakeside Mandap",
+          useMainAddress: true,
+          dressCode: "Red & gold",
+          swatches: [
+            { name: "Red", hex: "#9B1B30" },
+            { name: "Gold", hex: "#C9A24B" }
+          ],
+          accentHex: "#8F182D",
+          chipInk: "#FFFDF8",
+          tintRgba: "rgba(155, 27, 48, 0.13)",
+          icsStart: "20270220T211500",
+          icsEnd: "20270220T231500",
+          motif: "mandap"
+        },
+        {
+          id: "grand-reception",
+          title: "Grand Reception",
+          dateLabel: "Sunday 21 February 2027",
+          times: ["8:00 pm"],
+          venue: "Crystal Mahal Lawns",
+          useMainAddress: false,
+          dressCode: "Black tie & sarees",
+          swatches: [
+            { name: "Champagne", hex: "#DFC99B" },
+            { name: "Black", hex: "#221D1F" }
+          ],
+          accentHex: "#3A2C2F",
+          chipInk: "#FFFDF8",
+          tintRgba: "rgba(201, 162, 75, 0.16)",
+          icsStart: "20270221T200000",
+          icsEnd: "20270221T223000",
+          motif: "reception"
+        }
+      ],
+
+
+      // Our Story placeholder text cards (editable)
+      storyCards: [
+        {
+          title: "How we met",
+          line: "Two cups of masala chai, a sudden Jaipur shower, and an afternoon conversation that neither of us wanted to end.",
+          place: "Jaipur",
+          year: "2022"
+        },
+        {
+          title: "The proposal",
+          line: "By the quiet water at golden hour, surrounded by brass diyas and the laughter of both our families waiting nearby.",
+          place: "Jaipur",
+          year: "2025"
+        },
+        {
+          title: "Our first trip",
+          line: "Winding hill roads, early-morning mist over the lake, and a notebook full of small promises for the years ahead.",
+          place: "Udaipur",
+          year: "2023"
+        },
+        {
+          title: "Forever begins",
+          line: "Beneath marigold garlands and a winter sky in Jaipur, we begin our next chapter with everyone we love.",
+          place: "Sunset Lakeside Mandap",
+          year: "2027"
+        }
+      ],
+
+
+      // Optional embedded photos for "Our Story".
+      // If you add items like { src: "data:image/jpeg;base64,...", caption: "...", place: "...", year: "2024" },
+      // Screen 5 automatically displays a swipeable photo carousel instead of the pegged text cards.
+      storyPhotos: []
+    };
+
+
+    /* ==============================================================
+       UTILITIES
+       ============================================================== */
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+    function getMapUrlForEvent(ev) {
+      const query = ev.useMainAddress
+        ? CONFIG.mainVenue
+        : `${ev.venue}, Jaipur, Rajasthan`;
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+
+    function escapeIcsText(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\n/g, "\\n");
+    }
+
+
+    function formatUtcStamp(date) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return (
+        date.getUTCFullYear() +
+        pad(date.getUTCMonth() + 1) +
+        pad(date.getUTCDate()) +
+        "T" +
+        pad(date.getUTCHours()) +
+        pad(date.getUTCMinutes()) +
+        pad(date.getUTCSeconds()) +
+        "Z"
+      );
+    }
+
+
+    function buildVtimezoneIST() {
+      return [
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Kolkata",
+        "X-LIC-LOCATION:Asia/Kolkata",
+        "BEGIN:STANDARD",
+        "TZOFFSETFROM:+0530",
+        "TZOFFSETTO:+0530",
+        "TZNAME:IST",
+        "DTSTART:19700101T000000",
+        "END:STANDARD",
+        "END:VTIMEZONE"
+      ].join("\r\n");
+    }
+
+
+    function buildVevent(ev, isMainOverride) {
+      const stamp = formatUtcStamp(new Date());
+      const location = ev.useMainAddress
+        ? CONFIG.mainVenue
+        : `${ev.venue}, Jaipur, Rajasthan`;
+      const summary = isMainOverride
+        ? `${CONFIG.couple.groom} & ${CONFIG.couple.bride} — Wedding (Pheras)`
+        : `${CONFIG.couple.groom} & ${CONFIG.couple.bride} — ${ev.title}`;
+      const timeNote = ev.times.length > 1 ? ev.times.join(" · ") + ". " : "";
+      const description = `${timeNote}Dress code: ${ev.dressCode}. With the blessings of the ${CONFIG.groomFamily} and ${CONFIG.brideFamily} families.`;
+
+
+      return [
+        "BEGIN:VEVENT",
+        `UID:${ev.id}-${CONFIG.couple.groom.toLowerCase()}-${CONFIG.couple.bride.toLowerCase()}@wedding-invite`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;TZID=Asia/Kolkata:${ev.icsStart}`,
+        `DTEND;TZID=Asia/Kolkata:${ev.icsEnd}`,
+        `SUMMARY:${escapeIcsText(summary)}`,
+        `LOCATION:${escapeIcsText(location)}`,
+        `DESCRIPTION:${escapeIcsText(description)}`,
+        "END:VEVENT"
+      ].join("\r\n");
+    }
+
+
+    function downloadIcsFile(filename, vevents) {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Kabir and Meera Wedding Invitation//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        buildVtimezoneIST(),
+        ...vevents,
+        "END:VCALENDAR",
+        ""
+      ].join("\r\n");
+
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+
+    async function copyTextReliable(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // fall through to textarea method
+        }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+
+    /* ==============================================================
+       UNIFIED AUDIO SYSTEM (SINGLETON — NEVER RESTARTS ON SCREEN CHANGE)
+       - Plays embedded MP3 base64 if CONFIG.musicBase64 is provided.
+       - Otherwise synthesizes a soft, looping shehnai-style pentatonic drone
+         using Web Audio API, pausing and resuming cleanly from the exact position.
+       ============================================================== */
+    const AudioEngine = (() => {
+      let isPlaying = false;
+      let mode = CONFIG.musicBase64 && CONFIG.musicBase64.trim() ? "mp3" : "synth";
+      let audioEl = null;
+
+
+      // Web Audio state
+      let ctx = null;
+      let masterGain = null;
+      let droneOscs = [];
+      let melodyOsc = null;
+      let melodyGain = null;
+      let melodyLfo = null;
+      let melodyTimer = null;
+      let melodyStep = 0;
+
+
+      // Pentatonic Raga Bhupali frequencies (C4, D4, E4, G4, A4, C5)
+      const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+      const phrase = [0, 1, 2, 3, 2, 4, 3, 2, 1, 0, 3, 2, 1, 0];
+
+
+      function updateFabUI() {
+        const fab = document.getElementById("music-fab");
+        const iconPlay = document.getElementById("icon-play");
+        const iconPause = document.getElementById("icon-pause");
+        if (!fab) return;
+        fab.classList.toggle("is-playing", isPlaying);
+        fab.setAttribute("aria-pressed", String(isPlaying));
+        fab.setAttribute("aria-label", isPlaying ? "Pause wedding music" : "Play wedding music");
+        iconPlay.hidden = isPlaying;
+        iconPause.hidden = !isPlaying;
+      }
+
+
+      function initMp3() {
+        if (audioEl) return;
+        const raw = CONFIG.musicBase64.trim();
+        const src = raw.startsWith("data:") ? raw : `data:audio/mpeg;base64,${raw}`;
+        audioEl = new Audio(src);
+        audioEl.loop = true;
+        audioEl.volume = 0.55;
+        audioEl.preload = "auto";
+      }
+
+
+      function scheduleNextNote() {
+        if (!ctx || !melodyOsc || !melodyGain || !isPlaying) return;
+        const now = ctx.currentTime;
+        const freq = scale[phrase[melodyStep % phrase.length]];
+        melodyStep++;
+
+
+        // Smooth portamento glide characteristic of a soft shehnai
+        melodyOsc.frequency.cancelScheduledValues(now);
+        melodyOsc.frequency.setTargetAtTime(freq, now, 0.32);
+
+
+        // Slow breath-like volume swell
+        melodyGain.gain.cancelScheduledValues(now);
+        melodyGain.gain.setTargetAtTime(0.055, now, 0.75);
+        melodyGain.gain.setTargetAtTime(0.022, now + 2.3, 0.9);
+
+
+        melodyTimer = setTimeout(scheduleNextNote, 3600);
+      }
+
+
+      function initSynth() {
+        if (ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        ctx = new AudioCtx();
+
+
+        masterGain = ctx.createGain();
+        masterGain.gain.value = 0.0001;
+        masterGain.connect(ctx.destination);
+
+
+        // Warm low-pass filter to keep tone mellow and comfortable
+        const warmFilter = ctx.createBiquadFilter();
+        warmFilter.type = "lowpass";
+        warmFilter.frequency.value = 920;
+        warmFilter.Q.value = 1.4;
+        warmFilter.connect(masterGain);
+
+
+        // Sustained Tanpura-style drone (Sa C3, Pa G3, Sa C4)
+        const droneSpec = [
+          { freq: 130.81, type: "triangle", gain: 0.085 },
+          { freq: 196.00, type: "sine", gain: 0.05 },
+          { freq: 261.63, type: "sine", gain: 0.032 }
+        ];
+
+
+        droneSpec.forEach((d) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = d.type;
+          osc.frequency.value = d.freq;
+          g.gain.value = d.gain;
+          osc.connect(g);
+          g.connect(warmFilter);
+          osc.start();
+          droneOscs.push({ osc, g });
+        });
+
+
+        // Slow swell LFO on overall drone warmth
+        const swellLfo = ctx.createOscillator();
+        const swellDepth = ctx.createGain();
+        swellLfo.type = "sine";
+        swellLfo.frequency.value = 0.11; // ~9-second breathing swell
+        swellDepth.gain.value = 0.02;
+        swellLfo.connect(swellDepth);
+        swellDepth.connect(masterGain.gain);
+        swellLfo.start();
+
+
+        // Soft Shehnai-style melodic reed voice with gentle vibrato
+        const reedFilter = ctx.createBiquadFilter();
+        reedFilter.type = "bandpass";
+        reedFilter.frequency.value = 740;
+        reedFilter.Q.value = 1.6;
+        reedFilter.connect(warmFilter);
+
+
+        melodyOsc = ctx.createOscillator();
+        melodyOsc.type = "sawtooth";
+        melodyOsc.frequency.value = scale[0];
+
+
+        // Gentle vibrato
+        melodyLfo = ctx.createOscillator();
+        const vibGain = ctx.createGain();
+        melodyLfo.type = "sine";
+        melodyLfo.frequency.value = 4.6;
+        vibGain.gain.value = 3.2;
+        melodyLfo.connect(vibGain);
+        vibGain.connect(melodyOsc.frequency);
+        melodyLfo.start();
+
+
+        melodyGain = ctx.createGain();
+        melodyGain.gain.value = 0.02;
+        melodyOsc.connect(melodyGain);
+        melodyGain.connect(reedFilter);
+        melodyOsc.start();
+      }
+
+
+      async function play() {
+        try {
+          if (mode === "mp3") {
+            initMp3();
+            await audioEl.play();
+            isPlaying = true;
+          } else {
+            initSynth();
+            if (!ctx) return false;
+            if (ctx.state === "suspended") {
+              await ctx.resume();
+            }
+            if (ctx.state !== "running") {
+              isPlaying = false;
+              updateFabUI();
+              return false;
+            }
+            const now = ctx.currentTime;
+            masterGain.gain.cancelScheduledValues(now);
+            masterGain.gain.setTargetAtTime(0.42, now, 0.65);
+            isPlaying = true;
+            clearTimeout(melodyTimer);
+            scheduleNextNote();
+          }
+          updateFabUI();
+          return true;
+        } catch (_) {
+          // Browser blocked autoplay — ensure Play icon is displayed
+          isPlaying = false;
+          updateFabUI();
+          return false;
+        }
+      }
+
+
+      async function pause() {
+        try {
+          if (mode === "mp3" && audioEl) {
+            // Preserves exact audioEl.currentTime
+            audioEl.pause();
+          } else if (ctx && ctx.state === "running") {
+            clearTimeout(melodyTimer);
+            // Suspends exact AudioContext timeline so resume picks up seamlessly
+            await ctx.suspend();
+          }
+        } catch (_) {
+          // ignore
+        }
+        isPlaying = false;
+        updateFabUI();
+      }
+
+
+      function toggle() {
+        if (isPlaying) {
+          pause();
+        } else {
+          play();
+        }
+      }
+
+
+      return { play, pause, toggle, updateFabUI };
+    })();
+
+
+    /* ==============================================================
+       BESPOKE SVG MOTIFS FOR THE SIX CEREMONY CARDS
+       (Strictly NO people, NO silhouettes, NO deities)
+       ============================================================== */
+    function getCeremonyMotifHtml(motifKey) {
+      switch (motifKey) {
+        case "mata-pujan":
+          // Kalash, Puja Thali & interactive Brass Diya (tap to light)
+          return `
+            <button type="button" class="flourish-btn is-lit" data-flourish="diya" aria-label="Toggle brass diya flame">
+              <svg width="164" height="72" viewBox="0 0 164 72" aria-hidden="true">
+                <!-- Puja Thali plate on left -->
+                <ellipse cx="42" cy="54" rx="28" ry="8" fill="#E3C16E" stroke="#9B772A" stroke-width="1.2" />
+                <ellipse cx="42" cy="53" rx="22" ry="5" fill="#F2D996" />
+                <circle cx="32" cy="51" r="4.2" fill="#B8293D" />
+                <circle cx="43" cy="53" r="4" fill="#E8B923" />
+                <circle cx="53" cy="51" r="3.6" fill="#F7F1E1" stroke="#C9A24B" stroke-width="0.6" />
+                <!-- Sacred Kalash in center (brass pot, mango leaves, coconut) -->
+                <path d="M74,34 Q67,20 77,15 Q82,25 79,34 Z" fill="#3D6B33" />
+                <path d="M90,34 Q97,20 87,15 Q82,25 85,34 Z" fill="#3D6B33" />
+                <path d="M82,32 Q82,14 82,11 Q89,22 85,32 Z" fill="#4E8442" />
+                <ellipse cx="82" cy="28" rx="9" ry="7.5" fill="#7D4927" stroke="#593118" stroke-width="0.9" />
+                <path d="M71,35 L93,35 L90,41 C98,46 97,61 82,62 C67,61 66,46 74,41 Z" fill="#D5A645" stroke="#8F671F" stroke-width="1.2" />
+                <path d="M72,48 Q82,53 92,48" fill="none" stroke="#9B1B30" stroke-width="1.8" />
+                <!-- Interactive Brass Diya on right -->
+                <circle class="diya-glow" cx="128" cy="34" r="16" fill="rgba(255,196,70,0.45)" />
+                <path class="diya-flame" d="M128,19 C134,28 134,37 128,40 C122,37 122,28 128,19 Z" fill="#FFAE2B" />
+                <path class="diya-flame" d="M128,26 C131,31 131,36 128,38 C125,36 125,31 128,26 Z" fill="#FFF4C2" />
+                <path d="M111,46 Q128,63 145,46 Q137,43 128,43 Q119,43 111,46 Z" fill="#C98A2E" stroke="#825314" stroke-width="1.2" />
+                <ellipse cx="128" cy="46" rx="14" ry="3.2" fill="#E9BD64" />
+              </svg>
+              <span class="flourish-hint">Tap diya to light</span>
+            </button>
+          `;
+
+
+        case "haldi":
+          // Haldi bowl on a wooden chowki + marigold blooms
+          return `
+            <svg width="160" height="72" viewBox="0 0 160 72" aria-hidden="true">
+              <!-- Painted wooden chowki -->
+              <rect x="34" y="49" width="92" height="10" rx="2" fill="#8C3328" stroke="#5E1F18" stroke-width="1.1" />
+              <line x1="40" y1="54" x2="120" y2="54" stroke="#E7CE8A" stroke-width="1" stroke-dasharray="4 3" />
+              <rect x="42" y="59" width="9" height="9" rx="1.5" fill="#6E241B" />
+              <rect x="109" y="59" width="9" height="9" rx="1.5" fill="#6E241B" />
+              <!-- Brass Haldi bowl -->
+              <path d="M58,31 L102,31 C100,45 91,49 80,49 C69,49 60,45 58,31 Z" fill="#D5A645" stroke="#8F671F" stroke-width="1.2" />
+              <!-- Turmeric paste mound -->
+              <path d="M61,31 Q80,14 99,31 Z" fill="#F2BE1A" />
+              <ellipse cx="80" cy="31" rx="20" ry="4" fill="#E3A50E" />
+              <!-- Small wooden spoon -->
+              <line x1="88" y1="24" x2="106" y2="11" stroke="#8C5427" stroke-width="3" stroke-linecap="round" />
+              <!-- Marigold blossoms flanking the bowl -->
+              <circle cx="44" cy="44" r="6.5" fill="#F29B1A" />
+              <circle cx="44" cy="44" r="3" fill="#FFD64D" />
+              <circle cx="116" cy="44" r="6.5" fill="#F29B1A" />
+              <circle cx="116" cy="44" r="3" fill="#FFD64D" />
+              <circle cx="53" cy="46" r="4.5" fill="#FFD23F" />
+            </svg>
+          `;
+
+
+        case "mehendi":
+          // Henna vines, glass bangles & optional interactive Pink Butterfly
+          return `
+            <button type="button" class="flourish-btn" data-flourish="butterfly" aria-label="Tap pink butterfly to watch it lift">
+              <svg width="168" height="72" viewBox="0 0 168 72" aria-hidden="true">
+                <!-- Delicate henna vine swirls -->
+                <path d="M12,56 Q28,36 46,44 Q60,50 66,34" fill="none" stroke="#6B3A26" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M22,46 Q18,36 28,36 Q30,44 22,46 Z" fill="#247A52" opacity="0.75" />
+                <path d="M40,42 Q44,32 52,36 Q48,44 40,42 Z" fill="#247A52" opacity="0.75" />
+                <circle cx="32" cy="52" r="2.2" fill="#6B3A26" />
+                <circle cx="54" cy="44" r="2.2" fill="#6B3A26" />
+                <!-- Stacked emerald & gold glass bangles -->
+                <g transform="translate(86, 40)">
+                  <ellipse cx="0" cy="10" rx="22" ry="7" fill="none" stroke="#1E6B47" stroke-width="3.6" />
+                  <ellipse cx="0" cy="5" rx="22" ry="7" fill="none" stroke="#C9A24B" stroke-width="2.5" />
+                  <ellipse cx="0" cy="0" rx="22" ry="7" fill="none" stroke="#2B8E5E" stroke-width="3.6" />
+                  <ellipse cx="0" cy="-5" rx="22" ry="7" fill="none" stroke="#DFC072" stroke-width="2.2" />
+                </g>
+                <!-- Pink Butterfly (lifts softly on tap) -->
+                <g class="butterfly-art" transform="translate(132, 28)">
+                  <path d="M0,0 C-12,-14 -20,-2 -10,4 C-16,10 -6,16 0,6 Z" fill="#F09FB0" stroke="#A84A60" stroke-width="0.8" />
+                  <path d="M0,0 C12,-14 20,-2 10,4 C16,10 6,16 0,6 Z" fill="#F5B4C2" stroke="#A84A60" stroke-width="0.8" />
+                  <line x1="0" y1="-5" x2="0" y2="9" stroke="#6B1426" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M0,-4 Q-4,-10 -7,-9 M0,-4 Q4,-10 7,-9" fill="none" stroke="#6B1426" stroke-width="0.8" />
+                </g>
+              </svg>
+              <span class="flourish-hint">Tap butterfly</span>
+            </button>
+          `;
+
+
+        case "sangeet":
+          // Ornate Indian Dhol (tapping gives a gentle bounce)
+          return `
+            <button type="button" class="flourish-btn" data-flourish="dhol" aria-label="Tap the dhol for a playful bounce">
+              <svg class="dhol-art" width="150" height="72" viewBox="0 0 150 72" aria-hidden="true">
+                <!-- Dhol barrel -->
+                <path d="M40,22 Q75,11 110,22 L110,54 Q75,65 40,54 Z" fill="#8E3A26" stroke="#541F13" stroke-width="1.3" />
+                <!-- Ornamental rope lacing -->
+                <path d="M44,23 L56,55 L68,20 L80,57 L92,20 L104,55" fill="none" stroke="#E8CE8A" stroke-width="1.6" stroke-linejoin="round" />
+                <!-- Center red & gold ceremonial band -->
+                <rect x="69" y="18" width="12" height="40" fill="#6D2856" opacity="0.88" />
+                <line x1="75" y1="18" x2="75" y2="58" stroke="#E8CE8A" stroke-width="1.2" stroke-dasharray="3 3" />
+                <!-- Drum heads -->
+                <ellipse cx="40" cy="38" rx="8" ry="16.5" fill="#FBF1DC" stroke="#8C6223" stroke-width="1.5" />
+                <ellipse cx="40" cy="38" rx="4" ry="8" fill="#6B1426" opacity="0.25" />
+                <ellipse cx="110" cy="38" rx="8" ry="16.5" fill="#F6E6C6" stroke="#8C6223" stroke-width="1.5" />
+                <!-- Musical flourish notes -->
+                <path d="M22,20 L22,10 L30,8 L30,17" fill="none" stroke="#6D2856" stroke-width="1.4" />
+                <circle cx="20" cy="20" r="2.5" fill="#6D2856" />
+                <circle cx="28" cy="17" r="2.5" fill="#6D2856" />
+                <path d="M126,22 L126,11 L133,9" fill="none" stroke="#C9A24B" stroke-width="1.5" />
+                <circle cx="124" cy="22" r="2.5" fill="#C9A24B" />
+              </svg>
+              <span class="flourish-hint">Tap the dhol</span>
+            </button>
+          `;
+
+
+        case "mandap":
+          // Four-pillar floral Mandap (no people, no deities)
+          return `
+            <svg width="168" height="74" viewBox="0 0 168 74" aria-hidden="true">
+              <!-- Mandap canopy roof -->
+              <path d="M20,26 Q84,4 148,26 Z" fill="#8F182D" stroke="#C9A24B" stroke-width="1.3" />
+              <path d="M26,26 Q55,34 84,26 Q113,34 142,26" fill="none" stroke="#F0A624" stroke-width="3" stroke-linecap="round" />
+              <!-- Four pillars (two front, two recessed back) -->
+              <rect x="30" y="26" width="5.5" height="39" fill="#C9A24B" />
+              <rect x="52" y="27" width="4" height="36" fill="#A68032" opacity="0.72" />
+              <rect x="112" y="27" width="4" height="36" fill="#A68032" opacity="0.72" />
+              <rect x="132.5" y="26" width="5.5" height="39" fill="#C9A24B" />
+              <!-- Draped blush silk curtains -->
+              <path d="M35.5,27 Q44,44 35.5,58" fill="none" stroke="#E7A2A8" stroke-width="2.5" />
+              <path d="M132.5,27 Q124,44 132.5,58" fill="none" stroke="#E7A2A8" stroke-width="2.5" />
+              <!-- Raised wedding platform -->
+              <rect x="20" y="63" width="128" height="7" rx="2" fill="#6B1426" stroke="#C9A24B" stroke-width="1" />
+              <!-- Sacred fire kund in center -->
+              <polygon points="74,63 94,63 91,56 77,56" fill="#C98A2E" stroke="#7A4C12" stroke-width="0.9" />
+              <path d="M84,42 C89,49 89,55 84,56 C79,55 79,49 84,42 Z" fill="#F29B1A" />
+              <path d="M84,47 C86.5,51 86.5,54.5 84,55.5 C81.5,54.5 81.5,51 84,47 Z" fill="#FFF2B2" />
+            </svg>
+          `;
+
+
+        case "reception":
+          // Compact Chandelier motif for the Grand Reception carousel card
+          return `
+            <svg width="150" height="72" viewBox="0 0 150 72" aria-hidden="true">
+              <line x1="75" y1="4" x2="75" y2="20" stroke="#C9A24B" stroke-width="1.8" />
+              <ellipse cx="75" cy="26" rx="34" ry="7" fill="none" stroke="#C9A24B" stroke-width="1.6" />
+              <ellipse cx="75" cy="44" rx="22" ry="5.5" fill="none" stroke="#C9A24B" stroke-width="1.4" />
+              <g fill="#FFF9E3" stroke="#C9A24B" stroke-width="0.7">
+                <polygon points="48,29 51,38 48,43 45,38" />
+                <polygon points="62,32 65,41 62,46 59,41" />
+                <polygon points="75,33 78,43 75,49 72,43" />
+                <polygon points="88,32 91,41 88,46 85,41" />
+                <polygon points="102,29 105,38 102,43 99,38" />
+                <polygon points="75,51 79,60 75,67 71,60" />
+              </g>
+              <circle cx="52" cy="21" r="2" fill="#FFE8A3" />
+              <circle cx="67" cy="23" r="2" fill="#FFE8A3" />
+              <circle cx="83" cy="23" r="2" fill="#FFE8A3" />
+              <circle cx="98" cy="21" r="2" fill="#FFE8A3" />
+            </svg>
+          `;
+
+
+        default:
+          return "";
+      }
+    }
+
+
+    /* ==============================================================
+       HYDRATE CONFIG VALUES INTO THE DOM
+       ============================================================== */
+    function hydrateConfig() {
+      const groom = CONFIG.couple.groom;
+      const bride = CONFIG.couple.bride;
+      document.title = `${groom} & ${bride} — Wedding Invitation`;
+
+
+      document.getElementById("preview-couple-names").textContent = `${groom} & ${bride}`;
+      document.getElementById("envelope-family-line").textContent = `${CONFIG.groomFamily} & ${CONFIG.brideFamily} Families`;
+      document.getElementById("families-kicker").textContent = `${CONFIG.groomFamily} & ${CONFIG.brideFamily} Families`;
+
+
+      document.getElementById("name-groom").textContent = groom;
+      document.getElementById("name-bride").textContent = bride;
+      document.getElementById("parents-groom").textContent = CONFIG.parents.groom;
+      document.getElementById("parents-bride").textContent = CONFIG.parents.bride;
+
+
+      const gpBlock = document.getElementById("grandparents-block");
+      const gpText = document.getElementById("grandparents-text");
+      if (CONFIG.grandparents && String(CONFIG.grandparents).trim()) {
+        gpText.textContent = String(CONFIG.grandparents).trim();
+        gpBlock.hidden = false;
+      } else {
+        gpBlock.hidden = true;
+      }
+
+
+      document.getElementById("blessing-line").textContent =
+        `With the blessings of their families, ${groom} and ${bride} request the pleasure of your company at their wedding.`;
+
+
+      document.getElementById("scratch-venue-short").textContent = CONFIG.mainVenueShort;
+      document.getElementById("venue-scroll-name").textContent = CONFIG.mainVenueName;
+      document.getElementById("venue-scroll-address").textContent = CONFIG.mainVenue;
+      document.getElementById("venue-directions-btn").href =
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mainVenue)}`;
+
+
+      document.getElementById("closing-line").textContent = `With love, ${groom} & ${bride}`;
+
+
+      const hashtagWrap = document.getElementById("hashtag-wrap");
+      const hashtagEl = document.getElementById("wedding-hashtag");
+      if (CONFIG.hashtag && CONFIG.hashtag.trim()) {
+        hashtagEl.textContent = CONFIG.hashtag.trim();
+        hashtagWrap.hidden = false;
+      } else {
+        hashtagWrap.hidden = true;
+      }
+    }
+
+
+    /* ==============================================================
+       SCREEN 0: ENVELOPE GATE INTERACTION
+       ============================================================== */
+    function initEnvelopeGate() {
+      const gate = document.getElementById("envelope-gate");
+      const sealBtn = document.getElementById("wax-seal-btn");
+      const skipBtn = document.getElementById("envelope-skip");
+      let opened = false;
+
+
+      // Prevent background scroll while gate is active
+      document.body.style.overflow = "hidden";
+
+
+      function finishDismiss() {
+        gate.classList.add("is-dismissed");
+        document.body.style.overflow = "";
+        setTimeout(() => {
+          gate.style.display = "none";
+        }, 600);
+      }
+
+
+      function openEnvelope(startAudio) {
+        if (opened) return;
+        opened = true;
+
+
+        if (startAudio) {
+          AudioEngine.play();
+        }
+
+
+        if (prefersReducedMotion) {
+          gate.classList.add("is-opening", "is-flap-open");
+          setTimeout(finishDismiss, 260);
+          return;
+        }
+
+
+        // Step 1: Lift wax seal
+        gate.classList.add("is-opening");
+        // Step 2: Rotate triangular flap upward in 3D
+        setTimeout(() => {
+          gate.classList.add("is-flap-open");
+        }, 200);
+        // Step 3: Slide ivory card out
+        setTimeout(() => {
+          gate.classList.add("is-card-sliding");
+        }, 560);
+        // Step 4: Expand card into Screen 1
+        setTimeout(() => {
+          gate.classList.add("is-card-expanding");
+        }, 980);
+        setTimeout(finishDismiss, 1340);
+      }
+
+
+      sealBtn.addEventListener("click", () => openEnvelope(true));
+      skipBtn.addEventListener("click", () => {
+        if (opened) return;
+        opened = true;
+        finishDismiss();
+      });
+    }
+
+
+    /* ==============================================================
+       SCREEN 1: FALLING PETALS (DISABLED IN REDUCED MOTION)
+       ============================================================== */
+    function initFallingPetals() {
+      if (prefersReducedMotion) return;
+      const layer = document.getElementById("petals-layer");
+      if (!layer) return;
+
+
+      const colors = ["#EBB4BC", "#F3C7C9", "#F2A93B", "#E89B8F", "#F7D59C"];
+      const count = 11;
+
+
+      for (let i = 0; i < count; i++) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 20 20");
+        svg.setAttribute("width", String(12 + (i % 4) * 3));
+        svg.setAttribute("height", String(12 + (i % 4) * 3));
+        svg.classList.add("petal");
+        svg.style.left = `${6 + ((i * 9.1) % 88)}%`;
+        svg.style.setProperty("--dur", `${9 + (i % 5) * 2.2}s`);
+        svg.style.setProperty("--delay", `${(i * 1.15).toFixed(2)}s`);
+        svg.style.setProperty("--sway", `${(i % 2 === 0 ? 1 : -1) * (16 + (i % 3) * 10)}px`);
+
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M10,2 C15,5 17,12 10,18 C3,12 5,5 10,2 Z");
+        path.setAttribute("fill", colors[i % colors.length]);
+        path.setAttribute("opacity", "0.82");
+        svg.appendChild(path);
+        layer.appendChild(svg);
+      }
+    }
+
+
+    /* ==============================================================
+       SCREEN 2: SAVE THE DATE — ROSE-GOLD GLITTER SCRATCH CANVAS
+       ============================================================== */
+    function initScratchCard() {
+      const canvas = document.getElementById("scratch-canvas");
+      const revealBtn = document.getElementById("scratch-reveal-btn");
+      const statusEl = document.getElementById("scratch-status");
+      if (!canvas) return;
+
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const W = canvas.width;
+      const H = canvas.height;
+      let isDrawing = false;
+      let isRevealed = false;
+      let lastPoint = null;
+      let strokeCounter = 0;
+
+
+      function traceHeartPath(c) {
+        c.beginPath();
+        c.moveTo(148, 258);
+        c.bezierCurveTo(142, 253, 18, 176, 18, 90);
+        c.bezierCurveTo(18, 42, 54, 14, 96, 14);
+        c.bezierCurveTo(122, 14, 139, 28, 148, 46);
+        c.bezierCurveTo(157, 28, 174, 14, 200, 14);
+        c.bezierCurveTo(242, 14, 278, 42, 278, 90);
+        c.bezierCurveTo(278, 176, 154, 253, 148, 258);
+        c.closePath();
+      }
+
+
+      function paintRoseGoldGlitter() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        traceHeartPath(ctx);
+        ctx.clip();
+
+
+        // Rich rose-gold metallic gradient base
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#E7C1B8");
+        grad.addColorStop(0.28, "#D49B91");
+        grad.addColorStop(0.55, "#E9C59B");
+        grad.addColorStop(0.8, "#C6837A");
+        grad.addColorStop(1, "#DFB2A6");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+
+        // Deterministic glitter speckles
+        const tones = [
+          "rgba(255,248,235,0.75)",
+          "rgba(235,198,132,0.7)",
+          "rgba(181,105,102,0.55)",
+          "rgba(255,232,226,0.65)",
+          "rgba(201,162,75,0.65)"
+        ];
+        let seed = 4219;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+
+
+        for (let i = 0; i < 620; i++) {
+          const x = rand() * W;
+          const y = rand() * H;
+          const r = 0.8 + rand() * 2.1;
+          ctx.fillStyle = tones[Math.floor(rand() * tones.length)];
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+
+        // Subtle diamond shimmer sparkles
+        ctx.fillStyle = "rgba(255, 252, 244, 0.85)";
+        const sparkles = [[82, 72], [216, 86], [148, 178], [108, 152], [192, 148]];
+        sparkles.forEach(([sx, sy]) => {
+          ctx.beginPath();
+          ctx.moveTo(sx, sy - 6);
+          ctx.lineTo(sx + 2, sy - 2);
+          ctx.lineTo(sx + 6, sy);
+          ctx.lineTo(sx + 2, sy + 2);
+          ctx.lineTo(sx, sy + 6);
+          ctx.lineTo(sx - 2, sy + 2);
+          ctx.lineTo(sx - 6, sy);
+          ctx.lineTo(sx - 2, sy - 2);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+
+        // Subtle hint text on coating
+        ctx.fillStyle = "rgba(78, 13, 27, 0.72)";
+        ctx.font = "italic 600 18px 'Cormorant Garamond', Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Scratch gently", W / 2, 124);
+        ctx.font = "700 10px 'Lato', sans-serif";
+        ctx.fillText("TO REVEAL THE DATE", W / 2, 144);
+
+
+        // Heart rim stroke
+        traceHeartPath(ctx);
+        ctx.strokeStyle = "#C9A24B";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+
+        ctx.restore();
+      }
+
+
+      // Compute total non-transparent pixels inside the heart once
+      paintRoseGoldGlitter();
+      const initialPixels = (() => {
+        const data = ctx.getImageData(0, 0, W, H).data;
+        let count = 0;
+        for (let i = 3; i < data.length; i += 16) {
+          if (data[i] > 128) count++;
+        }
+        return count || 1;
+      })();
+
+
+      function getCanvasCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * W,
+          y: ((e.clientY - rect.top) / rect.height) * H
+        };
+      }
+
+
+      function eraseAt(pt) {
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 34;
+
+
+        ctx.beginPath();
+        if (lastPoint) {
+          ctx.moveTo(lastPoint.x, lastPoint.y);
+          ctx.lineTo(pt.x, pt.y);
+          ctx.stroke();
+        } else {
+          ctx.arc(pt.x, pt.y, 17, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        lastPoint = pt;
+      }
+
+
+      function checkClearedRatio() {
+        if (isRevealed) return;
+        const data = ctx.getImageData(0, 0, W, H).data;
+        let remaining = 0;
+        for (let i = 3; i < data.length; i += 16) {
+          if (data[i] > 128) remaining++;
+        }
+        const clearedFraction = 1 - remaining / initialPixels;
+        if (clearedFraction >= 0.46) {
+          revealCompletely();
+        }
+      }
+
+
+      function revealCompletely() {
+        if (isRevealed) return;
+        isRevealed = true;
+        canvas.classList.add("is-revealed");
+        revealBtn.hidden = true;
+        statusEl.textContent = "Date revealed — we cannot wait to celebrate with you.";
+      }
+
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (isRevealed) return;
+        isDrawing = true;
+        lastPoint = null;
+        canvas.setPointerCapture(e.pointerId);
+        eraseAt(getCanvasCoords(e));
+      });
+
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!isDrawing || isRevealed) return;
+        eraseAt(getCanvasCoords(e));
+        strokeCounter++;
+        if (strokeCounter % 6 === 0) {
+          checkClearedRatio();
+        }
+      });
+
+
+      function endScratch(e) {
+        if (!isDrawing) return;
+        isDrawing = false;
+        lastPoint = null;
+        if (canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+        checkClearedRatio();
+      }
+
+
+      canvas.addEventListener("pointerup", endScratch);
+      canvas.addEventListener("pointercancel", endScratch);
+
+
+      revealBtn.addEventListener("click", revealCompletely);
+    }
+
+
+    /* ==============================================================
+       SCREEN 3: LIVE COUNTDOWN & CALENDAR EXPORTS
+       ============================================================== */
+    function initCountdownAndCalendar() {
+      const targetMs = new Date(CONFIG.weddingStart).getTime();
+      const gridEl = document.getElementById("countdown-grid");
+      const begunEl = document.getElementById("countdown-begun");
+      const dEl = document.getElementById("cd-days");
+      const hEl = document.getElementById("cd-hours");
+      const mEl = document.getElementById("cd-minutes");
+      const sEl = document.getElementById("cd-seconds");
+
+
+      function tick() {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          gridEl.hidden = true;
+          begunEl.hidden = false;
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+
+        dEl.textContent = String(days);
+        hEl.textContent = String(hours).padStart(2, "0");
+        mEl.textContent = String(minutes).padStart(2, "0");
+        sEl.textContent = String(seconds).padStart(2, "0");
+      }
+
+
+      tick();
+      setInterval(tick, 1000);
+
+
+      const mainEvent = CONFIG.events.find((e) => e.id === "baraat-pheras") || CONFIG.events[4];
+
+
+      // Main event .ics (2-hour duration: 21:15 to 23:15 IST)
+      document.getElementById("btn-add-main-ics").addEventListener("click", () => {
+        downloadIcsFile(
+          `${CONFIG.couple.groom}-${CONFIG.couple.bride}-Wedding.ics`,
+          [buildVevent(mainEvent, true)]
+        );
+      });
+
+
+      // All six ceremonies in one .ics
+      document.getElementById("btn-add-all-ics").addEventListener("click", () => {
+        const allVevents = CONFIG.events.map((ev) => buildVevent(ev, ev.id === "baraat-pheras"));
+        downloadIcsFile(
+          `${CONFIG.couple.groom}-${CONFIG.couple.bride}-All-Ceremonies.ics`,
+          allVevents
+        );
+      });
+
+
+      // Google Calendar link for main wedding event (2027-02-20 21:15 IST to 23:15 IST = 15:45Z to 17:45Z)
+      const gcalBtn = document.getElementById("btn-google-calendar");
+      const startUtc = formatUtcStamp(new Date(targetMs));
+      const endUtc = formatUtcStamp(new Date(targetMs + 2 * 60 * 60 * 1000));
+      const gcalParams = new URLSearchParams({
+        action: "TEMPLATE",
+        text: `${CONFIG.couple.groom} & ${CONFIG.couple.bride} — Wedding (Pheras)`,
+        dates: `${startUtc}/${endUtc}`,
+        ctz: "Asia/Kolkata",
+        location: CONFIG.mainVenue,
+        details: `Baraat 7:00 pm · Pheras 9:15 pm. Dress code: Red & gold. With the blessings of the ${CONFIG.groomFamily} and ${CONFIG.brideFamily} families.`
+      });
+      gcalBtn.href = `https://calendar.google.com/calendar/render?${gcalParams.toString()}`;
+    }
+
+
+    /* ==============================================================
+       SCREEN 4: WEDDING FESTIVITIES CAROUSEL & CHIPS
+       ============================================================== */
+    function initFestivitiesCarousel() {
+      const chipsWrap = document.getElementById("ceremony-chips");
+      const track = document.getElementById("ceremony-track");
+      const counterEl = document.getElementById("carousel-counter");
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+
+
+      let activeIndex = 0;
+
+
+      CONFIG.events.forEach((ev, idx) => {
+        // Chip button
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "ceremony-chip" + (idx === 0 ? " is-active" : "");
+        chip.setAttribute("role", "tab");
+        chip.setAttribute("aria-selected", String(idx === 0));
+        chip.style.setProperty("--chip-accent", ev.accentHex);
+        chip.style.setProperty("--chip-ink", ev.chipInk);
+        chip.innerHTML = `<span class="ceremony-chip-dot" style="background:${ev.swatches[0].hex};" aria-hidden="true"></span><span>${ev.title}</span>`;
+        chip.addEventListener("click", () => scrollToCard(idx));
+        chipsWrap.appendChild(chip);
+
+
+        // Card
+        const card = document.createElement("article");
+        card.className = "ceremony-card";
+        card.style.setProperty("--card-accent", ev.accentHex);
+        card.style.setProperty("--card-tint", ev.tintRgba);
+
+
+        const timesHtml =
+          ev.times.length > 1
+            ? `<div class="ceremony-dual-times">${ev.times.map((t) => `<p class="ceremony-time-line">${t}</p>`).join("")}</div>`
+            : `<p class="ceremony-time-line">${ev.times[0]}</p>`;
+
+
+        const swatchesHtml = ev.swatches
+          .map((sw) => `<span class="swatch-dot" style="background:${sw.hex};" title="${sw.name}"></span>`)
+          .join("");
+
+
+        card.innerHTML = `
+          <div class="ceremony-top-ornament">
+            <div class="ceremony-top-band" aria-hidden="true"></div>
+            <div class="ceremony-motif-wrap">
+              ${getCeremonyMotifHtml(ev.motif)}
+            </div>
+          </div>
+          <div class="ceremony-body">
+            <h3 class="ceremony-title">${ev.title}</h3>
+            <div class="ceremony-details">
+              <p class="ceremony-date">${ev.dateLabel}</p>
+              ${timesHtml}
+              <p class="ceremony-venue">${ev.venue}</p>
+            </div>
+            <div class="dress-code-row">
+              <span class="swatch-group" aria-hidden="true">${swatchesHtml}</span>
+              <span><strong>Dress code:</strong> ${ev.dressCode}</span>
+            </div>
+            <div class="ceremony-actions">
+              <a class="btn-outline" href="${getMapUrlForEvent(ev)}" target="_blank" rel="noopener noreferrer">Get directions</a>
+              <button type="button" class="btn-primary" data-ics-index="${idx}">Add to calendar</button>
+            </div>
+          </div>
+        `;
+        track.appendChild(card);
+      });
+
+
+      // Individual card ICS downloads
+      track.addEventListener("click", (e) => {
+        const icsBtn = e.target.closest("[data-ics-index]");
+        if (icsBtn) {
+          const idx = Number(icsBtn.getAttribute("data-ics-index"));
+          const ev = CONFIG.events[idx];
+          if (ev) {
+            downloadIcsFile(
+              `${CONFIG.couple.groom}-${CONFIG.couple.bride}-${ev.id}.ics`,
+              [buildVevent(ev, ev.id === "baraat-pheras")]
+            );
+          }
+          return;
+        }
+
+
+        // Optional decorative flourishes
+        const flBtn = e.target.closest("[data-flourish]");
+        if (flBtn) {
+          const kind = flBtn.getAttribute("data-flourish");
+          if (kind === "diya") {
+            flBtn.classList.toggle("is-lit");
+          } else if (kind === "dhol") {
+            flBtn.classList.remove("is-bouncing");
+            void flBtn.offsetWidth;
+            flBtn.classList.add("is-bouncing");
+          } else if (kind === "butterfly") {
+            flBtn.classList.add("is-fluttering");
+            setTimeout(() => flBtn.classList.remove("is-fluttering"), 1900);
+          }
+        }
+      });
+
+
+      function updateActiveUI(index) {
+        activeIndex = Math.max(0, Math.min(CONFIG.events.length - 1, index));
+        counterEl.textContent = `${activeIndex + 1} of ${CONFIG.events.length}`;
+        prevBtn.disabled = activeIndex === 0;
+        nextBtn.disabled = activeIndex === CONFIG.events.length - 1;
+
+
+        const chips = chipsWrap.querySelectorAll(".ceremony-chip");
+        chips.forEach((chip, i) => {
+          const isAct = i === activeIndex;
+          chip.classList.toggle("is-active", isAct);
+          chip.setAttribute("aria-selected", String(isAct));
+        });
+      }
+
+
+      function scrollToCard(index) {
+        const cards = track.querySelectorAll(".ceremony-card");
+        const target = cards[index];
+        if (!target) return;
+        track.scrollTo({
+          left: target.offsetLeft - 18,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+        updateActiveUI(index);
+      }
+
+
+      prevBtn.addEventListener("click", () => scrollToCard(activeIndex - 1));
+      nextBtn.addEventListener("click", () => scrollToCard(activeIndex + 1));
+
+
+      let scrollTicking = false;
+      track.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const cards = Array.from(track.querySelectorAll(".ceremony-card"));
+          const scrollLeft = track.scrollLeft + 24;
+          let closest = 0;
+          let minDist = Infinity;
+          cards.forEach((card, i) => {
+            const d = Math.abs(card.offsetLeft - scrollLeft);
+            if (d < minDist) {
+              minDist = d;
+              closest = i;
+            }
+          });
+          if (closest !== activeIndex) {
+            updateActiveUI(closest);
+          }
+          scrollTicking = false;
+        });
+      }, { passive: true });
+
+
+      updateActiveUI(0);
+    }
+
+
+    /* ==============================================================
+       SCREEN 5: OUR STORY (PEGGED TEXT CARDS OR PHOTO CAROUSEL)
+       ============================================================== */
+    function initOurStory() {
+      const track = document.getElementById("story-track");
+      const counterEl = document.getElementById("story-counter");
+      const prevBtn = document.getElementById("story-prev");
+      const nextBtn = document.getElementById("story-next");
+      const twine = document.getElementById("courtyard-twine");
+
+
+      const hasPhotos = Array.isArray(CONFIG.storyPhotos) && CONFIG.storyPhotos.length > 0;
+      const items = hasPhotos ? CONFIG.storyPhotos : CONFIG.storyCards;
+
+
+      if (hasPhotos && twine) {
+        twine.style.display = "none";
+      }
+
+
+      items.forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = hasPhotos ? "story-card story-photo-card" : "story-card";
+        if (hasPhotos) {
+          card.style.transform = "none";
+          card.innerHTML = `
+            <img class="story-photo-img" src="${item.src}" alt="${item.caption || 'Wedding memory photo'}" loading="lazy" />
+            <p class="story-card-line">${item.caption || ""}</p>
+            <div class="story-card-meta">
+              <span>${item.place || ""}</span>
+              <span>${item.year || ""}</span>
+            </div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="story-peg" aria-hidden="true"></div>
+            <h3 class="story-card-title">${item.title}</h3>
+            <p class="story-card-line">${item.line}</p>
+            <div class="story-card-meta">
+              <span>${item.place}</span>
+              <span>${item.year}</span>
+            </div>
+          `;
+        }
+        track.appendChild(card);
+      });
+
+
+      let storyIdx = 0;
+
+
+      function updateStoryUI(i) {
+        storyIdx = Math.max(0, Math.min(items.length - 1, i));
+        counterEl.textContent = `${storyIdx + 1} of ${items.length}`;
+        prevBtn.disabled = storyIdx === 0;
+        nextBtn.disabled = storyIdx === items.length - 1;
+      }
+
+
+      function scrollStoryTo(i) {
+        const cards = track.querySelectorAll(".story-card");
+        const target = cards[i];
+        if (!target) return;
+        track.scrollTo({
+          left: target.offsetLeft - 18,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+        updateStoryUI(i);
+      }
+
+
+      prevBtn.addEventListener("click", () => scrollStoryTo(storyIdx - 1));
+      nextBtn.addEventListener("click", () => scrollStoryTo(storyIdx + 1));
+
+
+      track.addEventListener("scroll", () => {
+        const cards = Array.from(track.querySelectorAll(".story-card"));
+        const sl = track.scrollLeft + 24;
+        let closest = 0;
+        let minDist = Infinity;
+        cards.forEach((c, i) => {
+          const d = Math.abs(c.offsetLeft - sl);
+          if (d < minDist) {
+            minDist = d;
+            closest = i;
+          }
+        });
+        if (closest !== storyIdx) updateStoryUI(closest);
+      }, { passive: true });
+
+
+      updateStoryUI(0);
+    }
+
+
+    /* ==============================================================
+       SCREEN 7: HOW TO REACH — PULL-DOWN PARCHMENT SCROLL
+       ============================================================== */
+    function initVenueScroll() {
+      const widget = document.getElementById("scroll-widget");
+      const viewport = document.getElementById("scroll-viewport");
+      const inner = document.getElementById("scroll-inner");
+      const tasselBtn = document.getElementById("tassel-handle");
+      const tasselLabel = document.getElementById("tassel-label");
+      const copyBtn = document.getElementById("venue-copy-btn");
+      const copyFeedback = document.getElementById("venue-copy-feedback");
+
+
+      const CLOSED_HEIGHT = 16;
+      let isOpen = false;
+      let dragging = false;
+      let startY = 0;
+      let startHeight = CLOSED_HEIGHT;
+      let movedEnough = false;
+
+
+      function getFullHeight() {
+        return Math.max(360, inner.scrollHeight + 8);
+      }
+
+
+      function setOpenState(open) {
+        isOpen = open;
+        widget.classList.toggle("is-open", open);
+        widget.classList.remove("is-peeking");
+        viewport.classList.remove("is-dragging");
+        viewport.style.height = open ? `${getFullHeight()}px` : `${CLOSED_HEIGHT}px`;
+        viewport.setAttribute("aria-hidden", String(!open));
+        tasselBtn.setAttribute("aria-expanded", String(open));
+        tasselLabel.textContent = open
+          ? "Venue scroll open"
+          : "Pull the tassel to reveal the venue";
+      }
+
+
+      tasselBtn.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        movedEnough = false;
+        startY = e.clientY;
+        startHeight = viewport.getBoundingClientRect().height;
+        tasselBtn.setPointerCapture(e.pointerId);
+        viewport.classList.add("is-dragging");
+      });
+
+
+      tasselBtn.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const deltaY = e.clientY - startY;
+        if (Math.abs(deltaY) > 8) movedEnough = true;
+        const fullH = getFullHeight();
+        const nextH = Math.max(CLOSED_HEIGHT, Math.min(fullH, startHeight + deltaY * 1.45));
+        viewport.style.height = `${nextH}px`;
+        widget.classList.toggle("is-peeking", nextH > CLOSED_HEIGHT + 30);
+      });
+
+
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (tasselBtn.hasPointerCapture && tasselBtn.hasPointerCapture(e.pointerId)) {
+          tasselBtn.releasePointerCapture(e.pointerId);
+        }
+        viewport.classList.remove("is-dragging");
+
+
+        if (!movedEnough) {
+          // Tap alternative opens the parchment (and keeps it open if already open while user interacts)
+          setOpenState(!isOpen);
+          return;
+        }
+
+
+        const currentH = viewport.getBoundingClientRect().height;
+        const deltaY = e.clientY - startY;
+        // A short, deliberate downward pull completes the opening
+        if (!isOpen && (deltaY > 48 || currentH > CLOSED_HEIGHT + 72)) {
+          setOpenState(true);
+        } else if (isOpen && deltaY < -85) {
+          setOpenState(false);
+        } else {
+          setOpenState(isOpen);
+        }
+      }
+
+
+      tasselBtn.addEventListener("pointerup", endDrag);
+      tasselBtn.addEventListener("pointercancel", endDrag);
+
+
+      // Keyboard activation on the tassel button
+      tasselBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setOpenState(!isOpen);
+        }
+      });
+
+
+      // Keep height accurate on orientation/resize when open
+      window.addEventListener("resize", () => {
+        if (isOpen) {
+          viewport.style.height = `${getFullHeight()}px`;
+        }
+      });
+
+
+      // Copy Address button
+      copyBtn.addEventListener("click", async () => {
+        const ok = await copyTextReliable(CONFIG.mainVenue);
+        copyFeedback.textContent = ok
+          ? "Address copied"
+          : "Could not copy automatically — please select and copy the address above.";
+      });
+    }
+
+
+    /* ==============================================================
+       SCREEN 8: KINDLY REPLY — RSVP
+       ============================================================== */
+    function initRsvp() {
+      const form = document.getElementById("rsvp-form");
+      const listWrap = document.getElementById("rsvp-ceremonies-list");
+      const resultBox = document.getElementById("rsvp-result-box");
+      const resultNote = document.getElementById("rsvp-result-note");
+      const previewEl = document.getElementById("rsvp-preview-text");
+      const waBtn = document.getElementById("rsvp-whatsapp-btn");
+      const shareBtn = document.getElementById("rsvp-share-btn");
+      const copyBtn = document.getElementById("rsvp-copy-btn");
+      const feedbackEl = document.getElementById("rsvp-action-feedback");
+
+
+      // Populate six ceremony checkboxes
+      CONFIG.events.forEach((ev) => {
+        const label = document.createElement("label");
+        label.className = "ceremony-check-label";
+        label.innerHTML = `
+          <input type="checkbox" name="ceremonies" value="${ev.title}" checked />
+          <span>${ev.title}</span>
+        `;
+        listWrap.appendChild(label);
+      });
+
+
+      // Uncheck ceremonies neatly if "Regretfully declines" is chosen
+      form.addEventListener("change", (e) => {
+        if (e.target.name === "attendance") {
+          const declining = e.target.value === "Regretfully declines";
+          listWrap.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+            cb.checked = !declining;
+          });
+        }
+      });
+
+
+      let latestRsvpText = "";
+
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = String(fd.get("guestName") || "").trim();
+        const attendance = String(fd.get("attendance") || "Joyfully accepts");
+        const guests = String(fd.get("guestCount") || "1");
+        const ceremonies = fd.getAll("ceremonies").map(String);
+        const message = String(fd.get("message") || "").trim();
+
+
+        const lines = [
+          `RSVP for ${CONFIG.couple.groom} & ${CONFIG.couple.bride}'s Wedding`,
+          `Name: ${name}`,
+          `Response: ${attendance}`
+        ];
+
+
+        if (attendance !== "Regretfully declines") {
+          lines.push(`Guests: ${guests}`);
+          lines.push(`Ceremonies: ${ceremonies.length ? ceremonies.join(", ") : "None selected"}`);
+        }
+
+
+        if (message) {
+          lines.push(`Message: ${message}`);
+        }
+
+
+        latestRsvpText = lines.join("\n");
+        previewEl.textContent = latestRsvpText;
+        feedbackEl.textContent = "";
+        resultBox.hidden = false;
+
+
+        const cleanPhone = String(CONFIG.rsvpPhone || "").replace(/[^\d]/g, "");
+        if (cleanPhone) {
+          const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(latestRsvpText)}`;
+          waBtn.href = waUrl;
+          waBtn.hidden = false;
+          resultNote.textContent =
+            "Your RSVP message is ready. Tap below to open WhatsApp and press Send to deliver it to the couple.";
+          // Open prefilled WhatsApp message directly in a new tab/app
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        } else {
+          waBtn.hidden = true;
+          resultNote.textContent =
+            "Your RSVP message is ready below. Use Share my RSVP or Copy RSVP message to send it to the couple.";
+        }
+
+
+        resultBox.scrollIntoView({
+          behavior: prefersReducedMotion ? "auto" : "smooth",
+          block: "nearest"
+        });
+      });
+
+
+      shareBtn.addEventListener("click", async () => {
+        if (!latestRsvpText) return;
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `RSVP — ${CONFIG.couple.groom} & ${CONFIG.couple.bride}`,
+              text: latestRsvpText
+            });
+            feedbackEl.textContent = "Share sheet opened — complete sending in your chosen app.";
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        // Fallback to copy if share sheet is unavailable
+        const ok = await copyTextReliable(latestRsvpText);
+        feedbackEl.textContent = ok
+          ? "Share sheet unavailable here — RSVP message copied to your clipboard."
+          : "Please select and copy your RSVP message above.";
+      });
+
+
+      copyBtn.addEventListener("click", async () => {
+        if (!latestRsvpText) return;
+        const ok = await copyTextReliable(latestRsvpText);
+        feedbackEl.textContent = ok
+          ? "RSVP message copied — paste and send it to the couple."
+          : "Could not copy automatically — please select the text above.";
+      });
+    }
+
+
+    /* ==============================================================
+       SCREEN 9: SHARE THIS INVITATION
+       ============================================================== */
+    function initShareInvitation() {
+      const shareBtn = document.getElementById("share-sheet-btn");
+      const copyBtn = document.getElementById("share-copy-btn");
+      const waBtn = document.getElementById("share-whatsapp-btn");
+      const statusEl = document.getElementById("share-status");
+
+
+      const pageUrl = window.location.href;
+      const shareText = `You're invited to ${CONFIG.couple.groom} & ${CONFIG.couple.bride}'s Wedding on Saturday, 20 February 2027 at ${CONFIG.mainVenueShort}.`;
+
+
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${pageUrl}`)}`;
+
+
+      shareBtn.addEventListener("click", async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `${CONFIG.couple.groom} & ${CONFIG.couple.bride} — Wedding Invitation`,
+              text: shareText,
+              url: pageUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        const ok = await copyTextReliable(pageUrl);
+        statusEl.textContent = ok ? "Invitation link copied" : "Copy the link from your browser address bar.";
+      });
+
+
+      copyBtn.addEventListener("click", async () => {
+        const ok = await copyTextReliable(pageUrl);
+        statusEl.textContent = ok ? "Invitation link copied" : "Copy the link from your browser address bar.";
+      });
+    }
+
+
+    /* ==============================================================
+       BOOT
+       ============================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      hydrateConfig();
+      initEnvelopeGate();
+      initFallingPetals();
+      initScratchCard();
+      initCountdownAndCalendar();
+      initFestivitiesCarousel();
+      initOurStory();
+      initVenueScroll();
+      initRsvp();
+      initShareInvitation();
+
+
+      const musicFab = document.getElementById("music-fab");
+      musicFab.addEventListener("click", () => AudioEngine.toggle());
+      AudioEngine.updateFabUI();
+    });
+  </script>
+</body>
+</html>
