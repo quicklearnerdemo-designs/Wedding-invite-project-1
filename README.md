@@ -111,6 +111,11 @@ Whenever you update details in `CONFIG`, save `index.html` and commit/push the c
 
 ---
 
+## Live Demos
+- **Version 1 (Main):** https://quicklearnerdemo-designs.github.io/Wedding-invite-project-1/
+- **Version 2:** https://quicklearnerdemo-designs.github.io/Wedding-invite-project-1/v2/
+- 
+
 
 ## License
 
